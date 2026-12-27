@@ -3,7 +3,7 @@ name: release
 on:
   push:
     tags:
-      - '@bysolstice/proof@*'
+      - '@bysolstice/*@*'
 
 permissions:
   contents: read
@@ -49,10 +49,10 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm run setup
 
       - name: Publish to npm
-        run: pnpm publish --access public --no-git-checks
+        run: pnpm -r --filter "${GITHUB_REF_NAME%@*}" publish --access public --no-git-checks
 
       - name: Create Release
         run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

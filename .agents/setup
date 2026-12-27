@@ -44,4 +44,4 @@ export PATH="${node_dir}/bin:$PATH"
 step "Node ${node_major}" install_node
 step "pnpm" install_pnpm
 step "Node PATH" persist_node_path
-step "Dependencies" pnpm install --frozen-lockfile
+step "Dependencies" pnpm run setup

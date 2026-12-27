@@ -26,6 +26,7 @@
         "access": "public"
     },
     "scripts": {
+        "setup": "pnpm install --frozen-lockfile",
         "build": "vp pack",
         "check": "pnpm run static:check && pnpm run test",
         "static:check": "vp check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tests/tsconfig.json",

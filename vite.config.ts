@@ -1,17 +1,14 @@
 import { defineConfig } from 'vite-plus';
 
+const ignored = ['dist/**'];
+
 export default defineConfig({
-    pack: {
-        entry: ['src/cli.ts'],
-        platform: 'node',
-        format: ['esm'],
-        fixedExtension: false,
-    },
     test: {
         include: ['tests/**/*.test.ts'],
         environment: 'node',
     },
     lint: {
+        ignorePatterns: ignored,
         plugins: ['typescript', 'import', 'unicorn', 'vitest'],
         jsPlugins: ['eslint-plugin-unused-imports', '@stylistic/eslint-plugin'],
         categories: {
@@ -123,6 +120,7 @@ export default defineConfig({
                 },
             },
         ],
+        ignorePatterns: ignored,
     },
     staged: {
         '*.{js,jsx,ts,tsx,mjs,cjs,mts,json,md,yml,yaml,css}': 'vp check --fix --no-error-on-unmatched-pattern',

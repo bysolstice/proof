@@ -27,13 +27,12 @@
     },
     "scripts": {
         "setup": "pnpm install --frozen-lockfile",
-        "build": "vp pack",
+        "build": "tsc -p tsconfig.build.json",
         "check": "pnpm run static:check && pnpm run test",
         "static:check": "vp check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tests/tsconfig.json",
         "check:fix": "vp check --fix",
         "generate": "node scripts/generate.ts",
         "test": "vp test run && vale test --coverage vale/styles",
-        "prepack": "vp pack",
         "prepare": "vp config --no-agent"
     },
     "dependencies": {

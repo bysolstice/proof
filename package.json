@@ -1,4 +1,5 @@
 {
+    "$schema": "https://www.schemastore.org/package.json",
     "name": "@bysolstice/proof",
     "version": "0.1.0",
     "description": "The Vale style, the catalog lint command, and Vale itself for the copy of every Solstice product.",
@@ -36,22 +37,22 @@
         "prepare": "vp config --no-agent"
     },
     "dependencies": {
-        "@formatjs/icu-messageformat-parser": "3.5.23",
+        "@formatjs/icu-messageformat-parser": "^3.5.23",
         "@vale-cli/vale": "3.33.2",
-        "ajv": "8.20.0",
-        "jsonc-parser": "3.3.1"
+        "ajv": "^8.21.0",
+        "jsonc-parser": "^3.3.1"
     },
     "devDependencies": {
-        "@commitlint/cli": "21.3.0",
-        "@commitlint/config-conventional": "21.3.0",
-        "@stylistic/eslint-plugin": "6.1.1",
-        "@types/node": "26.6.12",
-        "eslint-plugin-unused-imports": "4.4.1",
-        "typescript": "7.1.2",
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@stylistic/eslint-plugin": "^6.1.1",
+        "@types/node": "^26.6.12",
+        "eslint-plugin-unused-imports": "^4.4.1",
+        "typescript": "^7.1.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
-        "vite-plus": "1.12.0",
-        "vitest": "5.1.2",
-        "yaml": "2.9.1"
+        "vite-plus": "^1.12.0",
+        "vitest": "^5.1.2",
+        "yaml": "^2.9.1"
     },
     "engines": {
         "node": ">=26"

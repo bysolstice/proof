@@ -2,15 +2,6 @@ pmOnFail: ignore
 
 minimumReleaseAgeStrict: true
 
-minimumReleaseAgeExclude:
-  - '@vale-cli/vale@3.33.2'
-  - '@vale-cli/vale-darwin-arm64@3.33.2'
-  - '@vale-cli/vale-darwin-x64@3.33.2'
-  - '@vale-cli/vale-linux-arm64@3.33.2'
-  - '@vale-cli/vale-linux-x64@3.33.2'
-  - '@vale-cli/vale-win32-arm64@3.33.2'
-  - '@vale-cli/vale-win32-x64@3.33.2'
-
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vitest@*: 5.1.2

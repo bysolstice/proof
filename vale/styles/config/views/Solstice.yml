@@ -1,0 +1,109 @@
+# Generated from src/element-types.ts by `pnpm run generate`.
+
+engine: dasel
+scopes:
+  - name: pageTitle
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^pageTitle|PageTitle)$/))
+    type: md
+  - name: dialogTitle
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^dialogTitle|DialogTitle)$/))
+    type: md
+  - name: alertTitle
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^alertTitle|AlertTitle)$/))
+    type: md
+  - name: heading
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^heading|Heading)$/))
+    type: md
+  - name: emptyTitle
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^emptyTitle|EmptyTitle)$/))
+    type: md
+  - name: notificationTitle
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^notificationTitle|NotificationTitle)$/))
+    type: md
+  - name: button
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^button|Button)$/) && !(toString($key) =~ r/(?:^loadingButton|LoadingButton)$/))
+    type: md
+  - name: loadingButton
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^loadingButton|LoadingButton)$/))
+    type: md
+  - name: link
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^link|Link)$/))
+    type: md
+  - name: menuTitle
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^menuTitle|MenuTitle)$/))
+    type: md
+  - name: menuItem
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^menuItem|MenuItem)$/))
+    type: md
+  - name: tab
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^tab|Tab)$/))
+    type: md
+  - name: segment
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^segment|Segment)$/))
+    type: md
+  - name: navGroup
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^navGroup|NavGroup)$/))
+    type: md
+  - name: navItem
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^navItem|NavItem)$/))
+    type: md
+  - name: column
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^column|Column)$/))
+    type: md
+  - name: label
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^label|Label)$/) && !(toString($key) =~ r/(?:^rowLabel|RowLabel|^checkboxLabel|CheckboxLabel|^switchLabel|SwitchLabel|^ariaLabel|AriaLabel)$/))
+    type: md
+  - name: rowLabel
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^rowLabel|RowLabel)$/))
+    type: md
+  - name: tooltip
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^tooltip|Tooltip)$/))
+    type: md
+  - name: status
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^status|Status)$/))
+    type: md
+  - name: checkboxLabel
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^checkboxLabel|CheckboxLabel)$/))
+    type: md
+  - name: switchLabel
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^switchLabel|SwitchLabel)$/))
+    type: md
+  - name: description
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^description|Description)$/))
+    type: md
+  - name: hint
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^hint|Hint)$/))
+    type: md
+  - name: error
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^error|Error)$/))
+    type: md
+  - name: alertBody
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^alertBody|AlertBody)$/))
+    type: md
+  - name: dialogBody
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^dialogBody|DialogBody)$/))
+    type: md
+  - name: emptyBody
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^emptyBody|EmptyBody)$/))
+    type: md
+  - name: notificationBody
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^notificationBody|NotificationBody)$/))
+    type: md
+  - name: toast
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^toast|Toast)$/))
+    type: md
+  - name: loading
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^loading|Loading)$/))
+    type: md
+  - name: promptPlaceholder
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^promptPlaceholder|PromptPlaceholder)$/))
+    type: md
+  - name: examplePlaceholder
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^examplePlaceholder|ExamplePlaceholder)$/))
+    type: md
+  - name: ariaLabel
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^ariaLabel|AriaLabel)$/))
+    type: md
+  - name: emailSubject
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^emailSubject|EmailSubject)$/))
+    type: md

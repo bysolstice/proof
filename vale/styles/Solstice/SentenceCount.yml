@@ -1,0 +1,29 @@
+# Source: Solstice decision (COPY.md). A hint or an error has at most two
+# sentences.
+extends: script
+message: 'This has %s sentences. Keep a hint or an error to 2.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#length
+level: error
+scope:
+  - hint
+  - error
+script: |
+  vale := import("vale")
+  matches := []
+  n := len(vale.sentences(scope))
+  if n > 2 {
+    matches = append(matches, {begin: 0, end: len(scope), args: [string(n)]})
+  }
+tests:
+  - name: flags three sentences
+    format: json
+    view: Solstice
+    input: |
+      {"keyError": "This key expired. Create a new one. Then try again."}
+    contains: 'This has 3 sentences.'
+  - name: takes two sentences
+    format: json
+    view: Solstice
+    input: |
+      {"keyError": "This key expired. Create a new one, such as a read-only key."}
+    want: ''

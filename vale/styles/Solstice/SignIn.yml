@@ -1,0 +1,35 @@
+# Source: Solstice decision (COPY.md), as Apple writes it (Apple Style Guide,
+# "sign in," https://support.apple.com/guide/applestyleguide/s-apsge70df12b/web).
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
+level: error
+ignorecase: true
+capitalize: true
+swap:
+  log in: sign in
+  log-in: sign-in
+  login: sign-in
+  logins: sign-ins
+  logs in: signs in
+  logged in: signed in
+  logging in: signing in
+tests:
+  - name: flags log in
+    format: json
+    view: Solstice
+    input: |
+      {"expiredError": "Log in again to continue."}
+    contains: "Use 'Sign in' instead of 'Log in'."
+  - name: flags login
+    format: json
+    view: Solstice
+    input: |
+      {"recentHeading": "Recent Logins"}
+    contains: Solstice.SignIn
+  - name: takes sign in and a log
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"expiredError": "Sign in again to continue.", "auditHeading": "Audit Log"}}
+    want: ''

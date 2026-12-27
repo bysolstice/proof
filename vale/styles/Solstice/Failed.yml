@@ -1,0 +1,23 @@
+# Source: Solstice decision (COPY.md). "Failed" names a status, such as
+# "Payment Failed," and appears nowhere else.
+extends: existence
+message: "Use 'failed' only in a status. Say what happened and what to do."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
+level: error
+scope: text & ~status
+ignorecase: true
+tokens:
+  - failed
+tests:
+  - name: flags failed outside a status
+    format: json
+    view: Solstice
+    input: |
+      {"uploadError": "The upload failed."}
+    contains: Solstice.Failed
+  - name: takes failed in a status
+    format: json
+    view: Solstice
+    input: |
+      {"paymentFailedStatus": "Payment Failed"}
+    want: ''

@@ -37,15 +37,16 @@ How apps install it:
 
 ## Decision Outcome
 
-Chosen options: "Vale, with our own rules in a package" and "an npm package." This public repository holds `COPY.md`, which states every rule and marks the ones no tool checks, and the npm package `@bysolstice/proof`. The package carries the Vale style `Solstice`, the command that lints catalogs (ADR 0002), and Vale itself through `@vale-cli/vale`. Each app installs it as a dev dependency, points `Packages` in its `.vale.ini` at the style inside `node_modules`, runs `vale sync`, and lists `BasedOnStyles = Solstice`. A rule changes here and reaches an app when the app updates the package.
+Chosen options: "Vale, with our own rules in a package" and "an npm package." This public repository holds `COPY.md`, which states every rule and marks the ones no tool checks, and the npm package `@bysolstice/proof`. The package carries the Vale style `Solstice`, the command that lints catalogs (ADR 0002), and Vale itself through `@vale-cli/vale`. Each app installs it as a dev dependency, points `Packages` in its `.vale.ini` at the style inside `node_modules`, and lists `BasedOnStyles = Solstice`. The lint command runs `vale sync` when the package has changed, so the app never runs it. A rule changes here and reaches an app when the app updates the package.
 
-Every rule is written in the package. A rule borrowed from another package (Microcopy, Microsoft, Google, or alex) is copied in with its source cited in the rule file, and apps list no other style.
+The package installs every rule an app runs, and apps list no other style. A rule from another Vale package is copied into `Solstice`, with its source cited in the rule file, only when we change it or can't install it, as with the rules from Microcopy, Microsoft, and Google. Rules we take unchanged come from their own package, installed through ours: the package's `.vale.ini` lists alex's release URL, pinned to its SHA-256 digest, under `Packages`, and turns on the alex rules we use one by one, so `vale sync` installs alex beside `Solstice` and an app can still turn any of them off. A package's rules can't be turned on with `BasedOnStyles` there, because the app's `BasedOnStyles = Solstice` replaces it.
 
 ### Consequences
 
 - Good, because one change to a rule reaches every app, and Red Hat and GitLab maintain their own packages for the same reason.
 - Good, because Vale is a single binary with an official GitHub Action, editor plugins, and a language server.
 - Good, because one version in an app's `package.json` pins the rules, the command, and Vale, and Renovate and Dependabot update it like any other dependency. MUI ships its Vale style inside an npm package the same way, and Summit already publishes `@bysolstice` packages to npm.
+- Bad, because the first `vale sync` after a package update downloads alex from GitHub, so it needs network where the rest of the package installs from npm alone. Dependabot can't see the pinned URL, so alex is updated by hand.
 - Bad, because Vale has no ICU support and can't tell element types apart in a catalog on its own (ADR 0002).
 - Bad, because the repository and the package are public. A private package would need a paid npm organization and a token in every app's CI and on every machine.
 

@@ -1,0 +1,23 @@
+# Source: Solstice decision (COPY.md). Copy has no em dashes: a sentence that
+# needs one becomes two sentences or takes a comma or a colon.
+extends: existence
+message: 'Remove the em dash. Use two sentences, a comma, or a colon instead.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: text
+nonword: true
+raw:
+  - '—'
+tests:
+  - name: flags an em dash
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogBody": "The key stops working — at once."}
+    contains: Solstice.EmDash
+  - name: takes an en dash in a range
+    format: json
+    view: Solstice
+    input: |
+      {"expiryHint": "Keys last 1–90 days."}
+    want: ''

@@ -1,0 +1,29 @@
+# Source: Solstice decision (COPY.md). Buttons, loading buttons, menu items,
+# tabs, and nav items have at most 24 characters.
+extends: script
+message: 'This has %s characters. Keep it to %s or fewer.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#length
+level: error
+scope:
+  - button
+  - loadingButton
+  - menuItem
+  - tab
+  - navItem
+params:
+  max: 24
+script: |
+  matches := import("Solstice/lib/length").over(scope, max)
+tests:
+  - name: flags a string over the limit
+    format: json
+    view: Solstice
+    input: |
+      {"pendingTab": "Pending Invitations Here…"}
+    contains: 'Keep it to 24 or fewer.'
+  - name: takes a string at the limit
+    format: json
+    view: Solstice
+    input: |
+      {"pendingTab": "Pending Invitations Here"}
+    want: ''

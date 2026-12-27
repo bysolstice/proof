@@ -1,0 +1,29 @@
+# Source: Solstice decision (COPY.md). A title has at most 40 characters.
+extends: script
+message: 'This has %s characters. Keep it to %s or fewer.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#length
+level: error
+scope:
+  - pageTitle
+  - dialogTitle
+  - alertTitle
+  - heading
+  - emptyTitle
+  - notificationTitle
+params:
+  max: 40
+script: |
+  matches := import("Solstice/lib/length").over(scope, max)
+tests:
+  - name: flags a string over the limit
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogTitle": "Revoke Raycast from Northwind Studio Today?"}
+    contains: 'Keep it to 40 or fewer.'
+  - name: takes a string at the limit
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogTitle": "Revoke Raycast from Northwind Studio 12?"}
+    want: ''

@@ -1,0 +1,24 @@
+# Source: Apple's HIG, "writing"
+# (https://developer.apple.com/design/human-interface-guidelines/writing). Copy
+# has no exclamation marks.
+extends: existence
+message: 'Remove the exclamation mark.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: text
+nonword: true
+raw:
+  - '!'
+tests:
+  - name: flags an exclamation mark
+    format: json
+    view: Solstice
+    input: |
+      {"invitedToast": "Invitation sent!"}
+    contains: Solstice.Exclamation
+  - name: takes a question mark
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogTitle": "Revoke Raycast?"}
+    want: ''

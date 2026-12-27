@@ -1,0 +1,30 @@
+# Source: Apple Style Guide, "hyphen" and "en dash"
+# (https://support.apple.com/guide/applestyleguide/h-apsg9dac5903/web). A
+# hyphen joins the parts of a word, and a range takes an en dash.
+extends: existence
+message: "Use a hyphen only inside a word, and an en dash (–) for a range: '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: text
+nonword: true
+raw:
+  - '\s-\s?|\s?-\s|\d-\d'
+tests:
+  - name: flags a spaced hyphen
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogBody": "The key stops working - at once."}
+    contains: Solstice.Hyphens
+  - name: flags a hyphen in a range
+    format: json
+    view: Solstice
+    input: |
+      {"hoursHint": "Open 9-17."}
+    contains: Solstice.Hyphens
+  - name: takes a hyphen inside a word
+    format: json
+    view: Solstice
+    input: |
+      {"toolsHeading": "Built-in Tools", "keyHint": "Use a read-only key."}
+    want: ''

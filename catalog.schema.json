@@ -1,0 +1,20 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://unpkg.com/@bysolstice/proof/catalog.schema.json",
+    "title": "Solstice catalog",
+    "description": "A catalog whose every leaf key ends in its element type, as COPY.md lists them.",
+    "$ref": "#/$defs/group",
+    "$defs": {
+        "group": {
+            "type": "object",
+            "patternProperties": {
+                "(?:^pageTitle|PageTitle|^dialogTitle|DialogTitle|^alertTitle|AlertTitle|^heading|Heading|^emptyTitle|EmptyTitle|^notificationTitle|NotificationTitle|^button|Button|^loadingButton|LoadingButton|^link|Link|^menuTitle|MenuTitle|^menuItem|MenuItem|^tab|Tab|^segment|Segment|^navGroup|NavGroup|^navItem|NavItem|^column|Column|^label|Label|^rowLabel|RowLabel|^tooltip|Tooltip|^status|Status|^checkboxLabel|CheckboxLabel|^switchLabel|SwitchLabel|^description|Description|^hint|Hint|^error|Error|^alertBody|AlertBody|^dialogBody|DialogBody|^emptyBody|EmptyBody|^notificationBody|NotificationBody|^toast|Toast|^loading|Loading|^promptPlaceholder|PromptPlaceholder|^examplePlaceholder|ExamplePlaceholder|^ariaLabel|AriaLabel|^emailSubject|EmailSubject)$": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/group"
+            }
+        }
+    }
+}

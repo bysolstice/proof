@@ -2,9 +2,15 @@
 .env
 .env.*
 
-# dependencies
+# build and runtime artifacts
 node_modules/
 .pnpm-store/
+dist/
+*.tsbuildinfo
+
+# analysis and test caches
+coverage/
+.vitest/
 
 # editors and agents
 .amp/portals/*

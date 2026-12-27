@@ -1,0 +1,30 @@
+# Source: Apple Style Guide, "quotation marks"
+# (https://support.apple.com/guide/applestyleguide/q-apsg38496e66/web). Copy
+# uses curly quotes and apostrophes.
+extends: existence
+message: "Use a curly quote or apostrophe (“ ” ‘ ’) in place of '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: text
+nonword: true
+raw:
+  - '["'']'
+tests:
+  - name: flags a straight apostrophe
+    format: json
+    view: Solstice
+    input: |
+      {"saveError": "We couldn't save your changes."}
+    contains: Solstice.Quotes
+  - name: flags straight quotes
+    format: json
+    view: Solstice
+    input: |
+      {"renameDescription": "The key is now called \"Deploy.\""}
+    contains: Solstice.Quotes
+  - name: takes curly ones
+    format: json
+    view: Solstice
+    input: |
+      {"saveError": "We couldn’t save “Deploy.”"}
+    want: ''

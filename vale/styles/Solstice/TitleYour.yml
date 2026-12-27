@@ -1,0 +1,29 @@
+# Source: Solstice decision (COPY.md). "Your" goes in only when leaving it out
+# makes the meaning unclear: "Keys," not "Your Keys."
+extends: existence
+message: "Leave out 'Your' unless the title is unclear without it."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#voice
+level: warning
+scope:
+  - pageTitle
+  - dialogTitle
+  - alertTitle
+  - heading
+  - emptyTitle
+  - notificationTitle
+nonword: true
+raw:
+  - '^Your\b'
+tests:
+  - name: warns on Your at the start of a title
+    format: json
+    view: Solstice
+    input: |
+      {"keysPageTitle": "Your Keys"}
+    contains: Solstice.TitleYour
+  - name: takes Your after the start of a title
+    format: json
+    view: Solstice
+    input: |
+      {"devicesHeading": "Devices on Your Account"}
+    want: ''

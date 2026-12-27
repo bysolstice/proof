@@ -1,0 +1,74 @@
+# Source: Apple Style Guide, "sentence-style capitalization"
+# (https://support.apple.com/guide/applestyleguide/s-apsge70df12b/web): capitalize
+# only the first letter of the first word, proper nouns, and proper adjectives.
+# Proper nouns come from the app's vocabulary.
+extends: script
+message: "Write this in sentence case: '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#sentence-case
+level: error
+scope:
+  - checkboxLabel
+  - switchLabel
+  - description
+  - hint
+  - error
+  - alertBody
+  - dialogBody
+  - emptyBody
+  - notificationBody
+  - toast
+  - loading
+  - promptPlaceholder
+  - ariaLabel
+  - emailSubject
+setup: |
+  vale := import("vale")
+script: |
+  matches := []
+  for s in vale.sentences(scope) {
+    c := vale.cased(s.text, "$sentence", {exceptions: vocab, threshold: 1.0})
+    if !c.ok {
+      matches = append(matches, {begin: s.begin, end: s.end, args: [c.want], fix: c.want})
+    }
+  }
+tests:
+  - name: flags a capital inside a sentence
+    format: json
+    view: Solstice
+    input: |
+      {"saveToast": "Changes Saved"}
+    want: |
+      1:16:Solstice.SentenceCase:Write this in sentence case: 'Changes saved'.
+  - name: checks each sentence of a body on its own
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogBody": "Scripts using this key stop working. You Can’t undo this."}
+    contains: "'You can’t undo this.'"
+  - name: flags a lowercase first word
+    format: json
+    view: Solstice
+    input: |
+      {"searchPromptPlaceholder": "search members…"}
+    contains: "'Search members…'"
+  - name: leaves sentences, numerals, and acronyms alone
+    format: json
+    view: Solstice
+    input: |
+      {
+        "a": {
+          "rememberDeviceCheckboxLabel": "Remember this device",
+          "emailsHint": "Separate addresses with commas.",
+          "lastOwnerError": "2 is the last owner. Promote another owner first.",
+          "copyAriaLabel": "Copy API key ID",
+          "loading": "Loading members…",
+          "consentCheckboxLabel": "I agree to the terms of service"
+        }
+      }
+    want: ''
+  - name: leaves Title Case types alone
+    format: json
+    view: Solstice
+    input: |
+      {"createButton": "Create API Key…"}
+    want: ''

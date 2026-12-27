@@ -1,0 +1,24 @@
+# Source: Solstice decision (COPY.md). A toast has at most 40 characters.
+extends: script
+message: 'This has %s characters. Keep it to %s or fewer.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#length
+level: error
+scope:
+  - toast
+params:
+  max: 40
+script: |
+  matches := import("Solstice/lib/length").over(scope, max)
+tests:
+  - name: flags a string over the limit
+    format: json
+    view: Solstice
+    input: |
+      {"revokedToast": "Raycast revoked from Northwind Studio 123"}
+    contains: 'Keep it to 40 or fewer.'
+  - name: takes a string at the limit
+    format: json
+    view: Solstice
+    input: |
+      {"revokedToast": "Raycast revoked from Northwind Studio 12"}
+    want: ''

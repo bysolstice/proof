@@ -1,0 +1,28 @@
+# Source: ADR 0003. A title is a fragment and never has a subject.
+extends: existence
+message: "Write the title as a fragment, with no subject: '%s' goes in the body."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#titles
+level: warning
+scope:
+  - pageTitle
+  - dialogTitle
+  - alertTitle
+  - heading
+  - emptyTitle
+  - notificationTitle
+nonword: true
+raw:
+  - '^(?:I|We|You|They|He|She|It)\b'
+tests:
+  - name: warns on a title with a subject
+    format: json
+    view: Solstice
+    input: |
+      {"serverErrorPageTitle": "We Hit a Snag"}
+    contains: Solstice.TitleSubject
+  - name: takes a noun phrase
+    format: json
+    view: Solstice
+    input: |
+      {"serverErrorPageTitle": "A Problem on Our End"}
+    want: ''

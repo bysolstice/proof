@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+  local label=$1
+  shift
+  local started=$SECONDS
+  echo "==> ${label}"
+  "$@"
+  echo "<== ${label} ($((SECONDS - started))s)"
+}
+
+node_major=$(tr -d '[:space:]' < .node-version)
+node_dir=/opt/node-${node_major}
+
+install_node() {
+  if [ -x "${node_dir}/bin/node" ]; then
+    return
+  fi
+  local index version
+  index=$(curl -fsSL --compressed "https://nodejs.org/dist/latest-v${node_major}.x/SHASUMS256.txt")
+  version=$(grep -oE "node-v${node_major}\.[0-9]+\.[0-9]+-linux-x64\.tar\.xz" <<< "$index" | head -1)
+  sudo mkdir -p "$node_dir"
+  curl -fsSL "https://nodejs.org/dist/latest-v${node_major}.x/${version}" | sudo tar -xJ --strip-components=1 -C "$node_dir"
+}
+
+install_pnpm() {
+  local latest
+  latest=$(curl -fsSL --compressed https://registry.npmjs.org/-/package/pnpm/dist-tags | jq -r '.["latest-12"]')
+  if [ "$(pnpm --version 2>/dev/null)" != "$latest" ]; then
+    sudo "${node_dir}/bin/npm" install -g --prefix /usr/local --silent "pnpm@${latest}"
+  fi
+}
+
+persist_node_path() {
+  local line="export PATH=\"${node_dir}/bin:\$PATH\""
+  grep -Fqx "$line" "$HOME/.bash_profile" 2>/dev/null || echo "$line" >> "$HOME/.bash_profile"
+}
+
+export PATH="${node_dir}/bin:$PATH"
+
+step "Node ${node_major}" install_node
+step "pnpm" install_pnpm
+step "Node PATH" persist_node_path
+step "Dependencies" pnpm install --frozen-lockfile

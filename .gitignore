@@ -1,0 +1,24 @@
+# environment and secrets
+.env
+.env.*
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# editors and agents
+.amp/portals/*
+.claude/settings.local.json
+.claude/worktrees/
+.fleet/
+.idea/
+.nova/
+.scratch/
+.vscode/
+.zed/
+
+# misc
+.DS_Store
+npm-debug.log
+pnpm-debug.log
+yarn-error.log

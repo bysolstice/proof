@@ -37,6 +37,7 @@ Each rule ends with the check that enforces it, such as `Solstice.TitleCase`. A 
 | Tooltip                  | `Tooltip`                                                  | Title    | none                           | Copy Key ID                                  |
 | Status                   | `Status`                                                   | Title    | none                           | Past Due                                     |
 | Checkbox, switch label   | `CheckboxLabel`, `SwitchLabel`                             | sentence | none                           | Remember this device                         |
+| Metadata                 | `Metadata`                                                 | sentence | none                           | Invited by Leonard Hettinger                 |
 | Description, hint, error | `Description`, `Hint`, `Error`                             | sentence | `.`                            | Separate addresses with commas.              |
 | Body                     | `AlertBody`, `DialogBody`, `EmptyBody`, `NotificationBody` | sentence | `.`                            | Scripts using this key stop working at once. |
 | Toast                    | `Toast`                                                    | sentence | none                           | Raycast revoked                              |

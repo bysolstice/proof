@@ -9,6 +9,7 @@ level: error
 scope:
   - checkboxLabel
   - switchLabel
+  - metadata
   - description
   - hint
   - error
@@ -65,6 +66,18 @@ tests:
           "consentCheckboxLabel": "I agree to the terms of service"
         }
       }
+    want: ''
+  - name: flags metadata in Title Case
+    format: json
+    view: Solstice
+    input: |
+      {"inviterMetadata": "Invited By {name}"}
+    contains: "'Invited by {name}'"
+  - name: takes metadata as a sentence-case fragment
+    format: json
+    view: Solstice
+    input: |
+      {"inviterMetadata": "Invited by {name}", "ownerMetadata": "Owner of {workspace}"}
     want: ''
   - name: leaves Title Case types alone
     format: json

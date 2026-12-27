@@ -68,6 +68,9 @@ scopes:
   - name: switchLabel
     expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^switchLabel|SwitchLabel)$/))
     type: md
+  - name: metadata
+    expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^metadata|Metadata)$/))
+    type: md
   - name: description
     expr: search((typeOf($this) == "string") && (toString($key) =~ r/(?:^description|Description)$/))
     type: md

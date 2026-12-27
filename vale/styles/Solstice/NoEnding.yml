@@ -22,6 +22,7 @@ scope:
   - status
   - checkboxLabel
   - switchLabel
+  - metadata
   - toast
   - examplePlaceholder
   - ariaLabel

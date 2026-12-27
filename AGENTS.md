@@ -36,6 +36,7 @@
 - Before writing code, check whether Node or an installed package already provides it. Use that, and name it in the PR.
 - Code carries no comments. A docblock holds only the annotations a tool reads, never a description. Test markers and a rule's source header are the exceptions.
 - A name carries no article: `longerTypes`, never `theLongerTypes`.
+- A file name is kebab-case: `src/element-types.ts`.
 
 ## Tests
 
@@ -49,7 +50,7 @@
 
 - Before writing a test, list the ways the behavior can fail, then write a test for the ones that matter one at a time.
 - Take each expected value from the ticket, `COPY.md`, or the spec, never from running the code.
-- Watch each new test fail by breaking the behavior it guards, then restore it.
+- Watch each new test fail by breaking the behavior it guards then restore it.
 - Never edit an existing test to make a change pass. If a test is wrong, say so and change it in its own commit.
 - A test runs the package's own code and Vale for real.
 - A flaky test is a bug; fix its cause or delete it and write down why. Never add a retry, a sleep, or a longer timeout.

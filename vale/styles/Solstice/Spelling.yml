@@ -1,0 +1,21 @@
+# Source: Vale's built-in en_US Hunspell dictionary
+# (https://github.com/vale-cli/en_US-web), which comes from SCOWL
+# (http://wordlist.aspell.net). The Solstice vocabulary holds the shared
+# acronyms, and the app's vocabulary its names and terms.
+extends: spelling
+message: "'%s' isn't a US English word. Check its spelling or add it to the app's vocabulary."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#spelling
+level: warning
+tests:
+  - name: flags a misspelling
+    format: json
+    view: Solstice
+    input: |
+      {"emptyBody": "Create a key to acess the API."}
+    contains: "'acess'"
+  - name: takes correctly spelled words
+    format: json
+    view: Solstice
+    input: |
+      {"emptyBody": "Create a key to access the workspace."}
+    want: ''

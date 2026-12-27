@@ -1,0 +1,22 @@
+# Source: Solstice decision (COPY.md). Copy speaks to the person as "you" and
+# "my" belongs only to consent in the person's own voice.
+extends: existence
+message: "Use 'your' or no pronoun instead of '%s' unless the person is speaking."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#voice
+level: warning
+ignorecase: true
+tokens:
+  - my
+tests:
+  - name: warns on my
+    format: json
+    view: Solstice
+    input: |
+      {"keysNavItem": "My Keys"}
+    contains: Solstice.My
+  - name: takes words that contain my
+    format: json
+    view: Solstice
+    input: |
+      {"databaseHint": "Use MySQL 8 or later."}
+    want: ''

@@ -1,0 +1,24 @@
+# Source: Apple's HIG for alerts
+# (https://developer.apple.com/design/human-interface-guidelines/alerts), made
+# strict: a button names its action, never OK, Submit, Yes, or No.
+extends: existence
+message: "'%s' doesn't say what the button does. Name the action, such as 'Revoke Key.'"
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#buttons
+level: error
+scope: button
+nonword: true
+raw:
+  - '^(?i:ok|okay|submit|yes|no)$'
+tests:
+  - name: flags OK
+    format: json
+    view: Solstice
+    input: |
+      {"confirmButton": "Yes"}
+    contains: Solstice.ButtonWords
+  - name: takes an action
+    format: json
+    view: Solstice
+    input: |
+      {"confirmButton": "Revoke Key"}
+    want: ''

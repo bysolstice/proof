@@ -1,0 +1,24 @@
+# Source: Apple Style Guide, "ampersand (&)"
+# (https://support.apple.com/guide/applestyleguide/a-apsg3acde405/web). Write
+# "and." A name that holds an ampersand reaches copy through a placeholder.
+extends: existence
+message: "Write 'and' in place of '&'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: text
+nonword: true
+raw:
+  - '&'
+tests:
+  - name: flags an ampersand
+    format: json
+    view: Solstice
+    input: |
+      {"navItem": "Plan & Billing"}
+    contains: Solstice.Ampersand
+  - name: takes and
+    format: json
+    view: Solstice
+    input: |
+      {"navItem": "Plan and Billing"}
+    want: ''

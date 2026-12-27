@@ -1,0 +1,44 @@
+# Source: Solstice decision (COPY.md), after Apple's HIG, "writing"
+# (https://developer.apple.com/design/human-interface-guidelines/writing) and
+# Microsoft Writing Style Guide, "word choice"
+# (https://learn.microsoft.com/en-us/style-guide/word-choice/).
+extends: existence
+message: "Remove '%s' or rewrite without it."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
+level: error
+ignorecase: true
+tokens:
+  - please
+  - sorry
+  - oops
+  - uh-oh
+  - invalid
+  - illegal
+  - successfully
+  - simply
+  - just
+  - easy
+  - quick
+  - nothing here
+  - no data
+tests:
+  - name: flags please and successfully
+    format: json
+    view: Solstice
+    input: |
+      {"savedToast": "Please wait while it saves successfully"}
+    contains:
+      - "'Please'"
+      - "'successfully'"
+  - name: flags invalid
+    format: json
+    view: Solstice
+    input: |
+      {"emailError": "Invalid email address."}
+    contains: "'Invalid'"
+  - name: leaves plain words alone
+    format: json
+    view: Solstice
+    input: |
+      {"emailError": "Enter an email address, such as ada@example.com."}
+    want: ''

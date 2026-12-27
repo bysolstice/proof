@@ -1,0 +1,23 @@
+# Source: Solstice decision (COPY.md). A title is a noun phrase, and a message
+# has a subject: "We couldn’t save your changes."
+extends: existence
+message: "Don't open with '%s'. Give a title a noun phrase, and a message a subject."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
+level: error
+scope: text
+nonword: true
+raw:
+  - '^(?:Couldn[’'']t|Can[’'']t|Cannot|Unable to|Failed to)\b'
+tests:
+  - name: flags an opener
+    format: json
+    view: Solstice
+    input: |
+      {"saveError": "Couldn’t save your changes."}
+    contains: Solstice.Openers
+  - name: takes a subject
+    format: json
+    view: Solstice
+    input: |
+      {"saveError": "We couldn’t save your changes."}
+    want: ''

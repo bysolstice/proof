@@ -1,0 +1,29 @@
+# Source: Microsoft Writing Style Guide, "e.g." and "etc."
+# (https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/e/e-g),
+# made strict: copy says "such as," "that is," or lists the items.
+extends: existence
+message: "Replace '%s' with plain words, such as 'such as' or 'that is.'"
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
+level: error
+nonword: true
+raw:
+  - '\b(?i:e\.g\.|i\.e\.|etc\.?)(?=\W|$)'
+tests:
+  - name: flags e.g.
+    format: json
+    view: Solstice
+    input: |
+      {"filesHint": "Upload a file, e.g. a PDF."}
+    contains: "'e.g.'"
+  - name: flags etc.
+    format: json
+    view: Solstice
+    input: |
+      {"filesHint": "Upload a PDF, a CSV, etc."}
+    contains: "'etc.'"
+  - name: takes words that contain the letters
+    format: json
+    view: Solstice
+    input: |
+      {"filesHint": "Fetch a file, such as a PDF."}
+    want: ''

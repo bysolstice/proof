@@ -1,0 +1,28 @@
+# Source: Apple's HIG for menus
+# (https://developer.apple.com/design/human-interface-guidelines/menus): "The
+# ellipsis character (…)". Copy uses the character, never three periods.
+extends: existence
+message: 'Use the ellipsis character (…), not three periods.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: text
+nonword: true
+action:
+  name: replace
+  params:
+    - …
+raw:
+  - '\.{3}'
+tests:
+  - name: flags three periods
+    format: json
+    view: Solstice
+    input: |
+      {"loading": "Loading members..."}
+    contains: Solstice.Ellipsis
+  - name: takes the character
+    format: json
+    view: Solstice
+    input: |
+      {"loading": "Loading members…"}
+    want: ''

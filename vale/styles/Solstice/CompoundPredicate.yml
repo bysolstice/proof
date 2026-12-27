@@ -1,0 +1,36 @@
+# Source: Purdue OWL, "Extended Rules for Using Commas"
+# (https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html):
+# no comma separates the two verbs of a compound predicate. A series of bare
+# verbs ends each item with a verb, so the word before the comma can't be one.
+# A comma that closes an aside or a series of verb phrases also matches, so
+# this is a warning.
+extends: sequence
+message: 'Remove the comma: it separates two verbs of one subject.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#commas
+level: warning
+scope: text
+tokens:
+  - tag: VB.*
+    negate: true
+  - pattern: ','
+  - pattern: and|or|but
+  - tag: VB|VBD|VBP|VBZ
+tests:
+  - name: warns on a comma between two verbs
+    format: json
+    view: Solstice
+    input: |
+      {"rotateDescription": "Rotating a key creates a new secret, and revokes the old one."}
+    contains: Solstice.CompoundPredicate
+  - name: takes a comma between two clauses
+    format: json
+    view: Solstice
+    input: |
+      {"rotateDescription": "Rotating a key creates a new secret, and the old one stops working."}
+    want: ''
+  - name: takes a series of verbs
+    format: json
+    view: Solstice
+    input: |
+      {"keysDescription": "Create, rotate, or revoke keys."}
+    want: ''

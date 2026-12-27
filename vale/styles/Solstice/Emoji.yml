@@ -1,0 +1,29 @@
+# Source: Solstice decision (COPY.md). Copy has no emoji: emphasis and status
+# come from components.
+extends: existence
+message: "Remove the emoji '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: text
+nonword: true
+raw:
+  - '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{FE0F}]'
+tests:
+  - name: flags an emoji
+    format: json
+    view: Solstice
+    input: |
+      {"invitedToast": "Invitation sent 🎉"}
+    contains: Solstice.Emoji
+  - name: flags a dingbat
+    format: json
+    view: Solstice
+    input: |
+      {"savedToast": "Saved ✅"}
+    contains: Solstice.Emoji
+  - name: leaves other symbols alone
+    format: json
+    view: Solstice
+    input: |
+      {"keyHint": "Paste the key’s ID → here."}
+    want: ''

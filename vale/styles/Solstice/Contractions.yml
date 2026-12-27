@@ -1,0 +1,70 @@
+# Copied from errata-ai/Microsoft, Microsoft/Contractions.yml at e727233
+# (https://github.com/errata-ai/Microsoft/blob/e7272332e5de6c515c2d9a5df212f3ccfb65ee9b/Microsoft/Contractions.yml).
+# Copyright (c) 2018 - 2019 Joseph Kato. MIT License; see THIRD-PARTY-NOTICES.md.
+# Changed: each suggestion uses a curly apostrophe, as Solstice.Quotes requires.
+# Source: Microsoft Writing Style Guide, "use contractions"
+# (https://learn.microsoft.com/en-us/style-guide/word-choice/use-contractions).
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#voice
+level: error
+ignorecase: true
+capitalize: true
+action:
+  name: replace
+swap:
+  are not: aren’t
+  cannot: can’t
+  could not: couldn’t
+  did not: didn’t
+  do not: don’t
+  does not: doesn’t
+  has not: hasn’t
+  have not: haven’t
+  how is: how’s
+  is not: isn’t
+
+  'it is(?!\.)': it’s
+  'it''s(?=\.)': it is
+
+  should not: shouldn’t
+
+  'that is(?![.,])': that’s
+  'that''s(?=\.)': that is
+
+  'they are(?!\.)': they’re
+  'they''re(?=\.)': they are
+
+  was not: wasn’t
+
+  'we are(?!\.)': we’re
+  'we''re(?=\.)': we are
+
+  'we have(?!\.)': we’ve
+  'we''ve(?=\.)': we have
+
+  were not: weren’t
+
+  'what is(?!\.)': what’s
+  'what''s(?=\.)': what is
+
+  'when is(?!\.)': when’s
+  'when''s(?=\.)': when is
+
+  'where is(?!\.)': where’s
+  'where''s(?=\.)': where is
+
+  will not: won’t
+tests:
+  - name: flags a spelled-out negative
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogBody": "You cannot undo this."}
+    contains: "Use 'can’t' instead of 'cannot'."
+  - name: takes a contraction
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogBody": "You can’t undo this."}
+    want: ''

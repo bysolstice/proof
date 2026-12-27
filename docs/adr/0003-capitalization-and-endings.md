@@ -42,7 +42,7 @@ The ending follows the element type, not the grammar. Descriptions, hints, error
 
 A title is always a fragment and never has a subject, so it never reads as a headline ("A Problem on Our End," not "We Hit a Snag").
 
-Title Case follows Apple. Prepositions of four letters or fewer stay lowercase, and longer ones are capitalized. A phrasal verb's particle is capitalized. "Is," "It," and "Be" are capitalized, and "as" never is. Both parts of a hyphenated word are capitalized except "Built-in" and "Plug-in." Neither of Vale's built-in styles matches it, so the check is a `script` rule with a list of phrasal verbs.
+Title Case follows Apple. Prepositions of four letters or fewer stay lowercase, and longer ones are capitalized. A phrasal verb's particle is capitalized. "Is," "It," and "Be" are capitalized, and "as" is lowercase everywhere but the first word. Both parts of a hyphenated word are capitalized except "Built-in" and "Plug-in." Neither of Vale's built-in styles matches it, so the check is a `script` rule with a list of phrasal verbs.
 
 Tooltips break an explicit Apple rule. Apple writes them in sentence case because its tooltips explain, but ours only name the action of a control, and explanations go in hints. A tooltip therefore matches the button or menu item that does the same thing.
 

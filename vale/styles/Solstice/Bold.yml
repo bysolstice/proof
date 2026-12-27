@@ -1,0 +1,23 @@
+# Source: Solstice decision (COPY.md). Copy has no bold: emphasis comes from
+# components.
+extends: existence
+message: "Remove the bold from '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+scope: strong
+nonword: true
+raw:
+  - '.+'
+tests:
+  - name: flags Markdown bold
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogBody": "This **can’t** be undone."}
+    contains: Solstice.Bold
+  - name: leaves plain text alone
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogBody": "You can’t undo this."}
+    want: ''

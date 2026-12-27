@@ -1,0 +1,35 @@
+# Source: Apple's HIG for menus
+# (https://developer.apple.com/design/human-interface-guidelines/menus) and
+# ADR 0003: a loading state and a prompt placeholder end with an ellipsis.
+extends: existence
+message: 'End this with an ellipsis (…).'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings
+level: error
+scope:
+  - loadingButton
+  - loading
+  - promptPlaceholder
+nonword: true
+raw:
+  - '[^…]$'
+tests:
+  - name: flags a loading line without an ellipsis
+    format: json
+    view: Solstice
+    input: |
+      {"membersLoading": "Loading members"}
+    want: |
+      1:35:Solstice.EllipsisEnding:End this with an ellipsis (…).
+  - name: flags a loading button by its longer type, though a button may end bare
+    format: json
+    view: Solstice
+    input: |
+      {"sendingLoadingButton": "Sending Invites"}
+    want: |
+      1:41:Solstice.EllipsisEnding:End this with an ellipsis (…).
+  - name: takes an ellipsis
+    format: json
+    view: Solstice
+    input: |
+      {"sendingLoadingButton": "Sending Invites…", "searchPromptPlaceholder": "Search members…"}
+    want: ''

@@ -1,0 +1,57 @@
+# Source: ADR 0003, after Apple's HIG, which gives button titles and column
+# headings no ending punctuation ("Alerts,"
+# https://developer.apple.com/design/human-interface-guidelines/alerts, and
+# "Lists and tables,"
+# https://developer.apple.com/design/human-interface-guidelines/lists-and-tables):
+# these element types end with no punctuation.
+extends: existence
+message: "End this with no punctuation: remove '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings
+level: error
+scope:
+  - link
+  - menuTitle
+  - tab
+  - segment
+  - navGroup
+  - navItem
+  - column
+  - label
+  - rowLabel
+  - tooltip
+  - status
+  - checkboxLabel
+  - switchLabel
+  - toast
+  - examplePlaceholder
+  - ariaLabel
+  - emailSubject
+nonword: true
+raw:
+  - '[.?!:;,…]$'
+tests:
+  - name: flags a period on a toast
+    format: json
+    view: Solstice
+    input: |
+      {"revokedToast": "Raycast revoked."}
+    want: |
+      1:34:Solstice.NoEnding:End this with no punctuation: remove '.'.
+  - name: flags a colon on a label
+    format: json
+    view: Solstice
+    input: |
+      {"emailLabel": "Email Addresses:"}
+    contains: "remove ':'"
+  - name: flags an ellipsis on an example placeholder
+    format: json
+    view: Solstice
+    input: |
+      {"emailExamplePlaceholder": "ada@example.com…"}
+    contains: Solstice.NoEnding
+  - name: leaves an unpunctuated label alone
+    format: json
+    view: Solstice
+    input: |
+      {"rememberDeviceCheckboxLabel": "Remember this device"}
+    want: ''

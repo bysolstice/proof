@@ -1,0 +1,24 @@
+# Source: Solstice decision (COPY.md). A tooltip has at most 75 characters.
+extends: script
+message: 'This has %s characters. Keep it to %s or fewer.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#length
+level: error
+scope:
+  - tooltip
+params:
+  max: 75
+script: |
+  matches := import("Solstice/lib/length").over(scope, max)
+tests:
+  - name: flags a string over the limit
+    format: json
+    view: Solstice
+    input: |
+      {"copyTooltip": "Copy the Key ID of This Key to the Clipboard So You Can Paste It Somewhere Else"}
+    contains: 'Keep it to 75 or fewer.'
+  - name: takes a string at the limit
+    format: json
+    view: Solstice
+    input: |
+      {"copyTooltip": "Copy the Key IDs of This Key to the Clipboard So You Can Paste It Elsewhere"}
+    want: ''

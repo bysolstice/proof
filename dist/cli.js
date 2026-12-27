@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+import { lintCatalog } from './lint.js';
+import { sync } from '@vale-cli/vale';
+import { parseArgs } from 'node:util';
+const usage = `Usage: proof [--require-types] <catalog.json>...
+
+Lints JSON catalogs of ICU messages against the Solstice style. It syncs the
+packages the .vale.ini it finds from the working directory lists, expands
+each message into its branches, lints them with Vale, and reports each alert
+at its key.
+
+  --require-types  Reject every key without an element-type suffix.
+  --help           Show this message.`;
+const format = (alert) => {
+    const key = alert.branches.length > 0 ? `${alert.key} [${alert.branches.join(', ')}]` : alert.key;
+    return `${alert.path}:${alert.line}:${alert.column}: ${alert.severity} ${alert.check}: ${key ? `${key}: ` : ''}${alert.message}`;
+};
+const main = async () => {
+    const { values, positionals } = parseArgs({
+        allowPositionals: true,
+        options: {
+            'require-types': { type: 'boolean', default: false },
+            help: { type: 'boolean', default: false },
+        },
+    });
+    if (values.help) {
+        console.log(usage);
+        return 0;
+    }
+    if (positionals.length === 0) {
+        console.error(usage);
+        return 2;
+    }
+    await sync({ ifNeeded: true });
+    const results = await Promise.allSettled(positionals.map((path) => lintCatalog(path, { requireTypes: values['require-types'] })));
+    const alerts = results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
+    const failures = results.flatMap((result) => (result.status === 'rejected' ? [result.reason] : []));
+    for (const alert of alerts) {
+        console.log(format(alert));
+    }
+    for (const failure of failures) {
+        console.error(failure instanceof Error ? failure.message : failure);
+    }
+    if (failures.length > 0) {
+        return 2;
+    }
+    return alerts.some((alert) => alert.severity === 'error') ? 1 : 0;
+};
+process.exitCode = await main().catch((error) => {
+    console.error(error instanceof Error ? error.message : error);
+    return 2;
+});

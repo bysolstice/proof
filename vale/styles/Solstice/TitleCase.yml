@@ -1,0 +1,221 @@
+# Source: Apple Style Guide, "capitalization"
+# (https://support.apple.com/guide/applestyleguide/c-apsgb744e4a3/web), with the
+# exception ADR 0003 records: "as" is lowercase everywhere but the first word,
+# even as the last word. The phrasal verbs are Apple's examples plus the ones
+# Solstice interfaces use.
+extends: script
+message: "Write this in Title Case: '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#title-case
+level: error
+scope:
+  - pageTitle
+  - dialogTitle
+  - alertTitle
+  - heading
+  - emptyTitle
+  - notificationTitle
+  - button
+  - loadingButton
+  - link
+  - menuTitle
+  - menuItem
+  - tab
+  - segment
+  - navGroup
+  - navItem
+  - column
+  - label
+  - rowLabel
+  - tooltip
+  - status
+setup: |
+  text := import("text")
+
+  // Articles, coordinating conjunctions, "as", and prepositions of four
+  // letters or fewer.
+  lowercase := {}
+  for w in text.fields("a an the and but or nor for yet so as amid at atop by from in into of off on onto out over per than till to up upon via with") {
+    lowercase[w] = true
+  }
+
+  // Each line lists a verb's forms, then the particles it takes.
+  phrasal := {}
+  for line in [
+    "back backs backing backed | up",
+    "carry carries carrying carried | over",
+    "check checks checking checked | in out",
+    "clean cleans cleaning cleaned | up",
+    "fill fills filling filled | in out",
+    "follow follows following followed | up",
+    "hand hands handing handed | off over",
+    "log logs logging logged | in out",
+    "look looks looking looked | up",
+    "opt opts opting opted | in out",
+    "pick picks picking picked | up",
+    "roll rolls rolling rolled | out",
+    "set sets setting | up",
+    "sign signs signing signed | in out up",
+    "start starts starting started | up",
+    "switch switches switching switched | on off",
+    "take takes taking took taken | over",
+    "top tops topping topped | up",
+    "turn turns turning turned | on off",
+    "zoom zooms zooming zoomed | in out"
+  ] {
+    halves := text.split(line, " | ")
+    for form in text.fields(halves[0]) {
+      for particle in text.fields(halves[1]) {
+        phrasal[form + " " + particle] = true
+      }
+    }
+  }
+
+  // Both parts of a hyphenated word are capitalized, except these.
+  hyphenated := {"built-in": "Built-in", "plug-in": "Plug-in"}
+
+  // A word, or a simple ICU placeholder such as {name}.
+  word_pattern := `\{[^{}]*\}|[\p{L}\p{N}][\p{L}\p{N}’'-]*`
+
+  // A word that keeps its own case: a placeholder, a word with a capital
+  // right after a letter, such as iPhone or API, or one in the vocabulary.
+  keeps_case := func(w, accepted) {
+    if text.has_prefix(w, "{") || text.re_match(`\p{L}\p{Lu}`, w) {
+      return true
+    }
+    for term in accepted {
+      if term == w {
+        return true
+      }
+    }
+    return false
+  }
+
+  first_letter := func(w) {
+    return text.re_find(`^.`, w, 1)[0][0].text
+  }
+
+  capitalized := func(w) {
+    first := first_letter(w)
+    return text.to_upper(first) + w[len(first):]
+  }
+
+  lowered := func(w) {
+    first := first_letter(w)
+    return text.to_lower(first) + w[len(first):]
+  }
+
+  // How Apple's Title Case writes the word at index i of words.
+  title_word := func(words, i, after_colon) {
+    w := words[i].text
+    lower := text.to_lower(w)
+    if !is_undefined(hyphenated[lower]) {
+      return hyphenated[lower]
+    }
+    if text.contains(w, "-") {
+      parts := []
+      for part in text.split(w, "-") {
+        parts = append(parts, part == "" ? part : capitalized(part))
+      }
+      return text.join(parts, "-")
+    }
+    if i == 0 || after_colon {
+      return capitalized(w)
+    }
+    if lower == "as" {
+      return lowered(w)
+    }
+    if i == len(words) - 1 || phrasal[text.to_lower(words[i - 1].text) + " " + lower] {
+      return capitalized(w)
+    }
+    return lowercase[lower] ? lowered(w) : capitalized(w)
+  }
+script: |
+  matches := []
+  words := []
+  for m in text.re_find(word_pattern, scope, -1) {
+    words = append(words, m[0])
+  }
+  want := ""
+  at := 0
+  for i, w in words {
+    before := text.trim_space(scope[at:w.begin])
+    written := keeps_case(w.text, vocab) ? w.text : title_word(words, i, text.has_suffix(before, ":"))
+    want += scope[at:w.begin] + written
+    at = w.end
+  }
+  want += scope[at:]
+  if want != scope {
+    matches = append(matches, {begin: 0, end: len(scope), args: [want], fix: want})
+  }
+tests:
+  - name: lowercases short prepositions and capitalizes a phrasal verb's particle
+    format: json
+    view: Solstice
+    input: |
+      {"signInButton": "Sign in With a Passkey"}
+    contains: "'Sign In with a Passkey'"
+  - name: lowercases every short preposition, such as via and upon
+    format: json
+    view: Solstice
+    input: |
+      {"syncMenuItem": "Sync Via Email Upon Request Per Day"}
+    contains: "'Sync via Email upon Request per Day'"
+  - name: capitalizes prepositions of five letters or more
+    format: json
+    view: Solstice
+    input: |
+      {"learnLink": "Learn about Integrations"}
+    contains: "'Learn About Integrations'"
+  - name: capitalizes Is, It, and Be, and the last word
+    format: json
+    view: Solstice
+    input: |
+      {"emptyTitle": "What is it for"}
+    contains: "'What Is It For'"
+  - name: never capitalizes as
+    format: json
+    view: Solstice
+    input: |
+      {"exportMenuItem": "Export As PDF"}
+    contains: "'Export as PDF'"
+  - name: capitalizes both parts of a hyphenated word except Built-in
+    format: json
+    view: Solstice
+    input: |
+      {"toolsHeading": "Built-In Tools for high-level Events"}
+    contains: "'Built-in Tools for High-Level Events'"
+  - name: follows the particle of a verb's other forms
+    format: json
+    view: Solstice
+    input: |
+      {"signingInLoadingButton": "Signing in…"}
+    contains: "'Signing In…'"
+  - name: capitalizes the first word after a colon
+    format: json
+    view: Solstice
+    input: |
+      {"stepPageTitle": "Step 2: the Basics"}
+    contains: "'Step 2: The Basics'"
+  - name: leaves Title Case, acronyms, and words like iPhone alone
+    format: json
+    view: Solstice
+    input: |
+      {
+        "a": {
+          "createButton": "Create API Key…",
+          "signInButton": "Sign In with a Passkey",
+          "navItem": "Plan and Billing",
+          "backLink": "Back to 2",
+          "deviceRowLabel": "Your iPhone",
+          "pastDueStatus": "Past Due",
+          "roleMenuItem": "Change Role…",
+          "dialogTitle": "Revoke 2?"
+        }
+      }
+    want: ''
+  - name: leaves sentence-case types alone
+    format: json
+    view: Solstice
+    input: |
+      {"rememberDeviceCheckboxLabel": "Remember this device"}
+    want: ''

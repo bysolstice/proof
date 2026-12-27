@@ -1,0 +1,31 @@
+# Source: ADR 0003, after Apple's HIG for alerts
+# (https://developer.apple.com/design/human-interface-guidelines/alerts): a title
+# ends with no punctuation, or with a question mark when it asks.
+extends: existence
+message: "End a title with nothing, or with a question mark when it asks: remove '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings
+level: error
+scope:
+  - pageTitle
+  - dialogTitle
+  - alertTitle
+  - heading
+  - emptyTitle
+  - notificationTitle
+nonword: true
+raw:
+  - '[.!:;,…]$'
+tests:
+  - name: flags a period on a title
+    format: json
+    view: Solstice
+    input: |
+      {"emptyTitle": "No API Keys Yet."}
+    want: |
+      1:32:Solstice.TitleEnding:End a title with nothing, or with a question mark when it asks: remove '.'.
+  - name: takes a question mark
+    format: json
+    view: Solstice
+    input: |
+      {"revokeDialogTitle": "Revoke Raycast?"}
+    want: ''

@@ -10,7 +10,7 @@ import type { MessageFormatElement, PluralElement } from '@formatjs/icu-messagef
 
 export const maxVariants = 20;
 
-export const sampleValue = 2;
+const sampleValue = 2;
 
 const pluralCandidates = [sampleValue, ...Array.from({ length: 101 }, (_, n) => n)];
 
@@ -19,7 +19,7 @@ export type Variant = {
     branches: string[];
 };
 
-export type MessageProblem = {
+type MessageProblem = {
     check: string;
     message: string;
 };
@@ -35,7 +35,7 @@ export class Message {
         let elements: MessageFormatElement[];
 
         try {
-            elements = parse(source, { requiresOtherClause: true });
+            elements = parse(source);
         } catch (error) {
             const reason = error instanceof Error ? error.message : String(error);
 

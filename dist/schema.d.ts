@@ -18,8 +18,9 @@ export declare const catalogSchema: {
         };
     };
 };
-export type UntypedKey = {
+type UntypedKey = {
     pointer: string;
     message: string;
 };
 export declare const untypedKeys: (catalog: unknown) => UntypedKey[];
+export {};

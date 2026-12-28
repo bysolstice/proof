@@ -19,9 +19,7 @@ export const catalogSchema = {
 const validate = new Ajv2020({ allErrors: true }).compile(catalogSchema);
 export const untypedKeys = (catalog) => validate(catalog)
     ? []
-    : (validate.errors ?? [])
-        .filter((error) => error.keyword === 'type')
-        .map((error) => ({
+    : (validate.errors ?? []).map((error) => ({
         pointer: error.instancePath,
         message: error.schemaPath.startsWith('#/patternProperties/')
             ? 'A key with an element-type suffix holds a string.'

@@ -2,7 +2,7 @@ import { parse, printParseErrorCode, visit } from 'jsonc-parser';
 import type { JSONPath } from 'jsonc-parser';
 import { readFile } from 'node:fs/promises';
 
-export type Position = {
+type Position = {
     line: number;
     column: number;
 };
@@ -16,7 +16,7 @@ export type CatalogEntry = KeyLocation & {
     value: string;
 };
 
-export type CatalogError = Position & {
+type CatalogError = Position & {
     message: string;
 };
 
@@ -32,7 +32,6 @@ export class Catalog {
         const errors: CatalogError[] = [];
         const entries: CatalogEntry[] = [];
         const keys = new Map<string, KeyLocation>();
-        let key = '';
         let arrays = 0;
 
         const reject = (path: JSONPath, line: number, character: number): void => {
@@ -65,7 +64,6 @@ export class Catalog {
                         });
                     }
 
-                    key = property;
                     keys.set(pointer, { keys: path, line: line + 1, column: character + 1 });
                 },
                 onArrayBegin: (_offset, _length, line, character, pathSupplier) => {
@@ -84,8 +82,9 @@ export class Catalog {
                     }
 
                     const path = pathSupplier();
+                    const key = path.at(-1);
 
-                    if (typeof value === 'string' && path.length > 0) {
+                    if (typeof value === 'string' && typeof key === 'string') {
                         entries.push({ keys: path.map(String), key, value, line: line + 1, column: character + 2 });
                     } else {
                         reject(path, line, character);

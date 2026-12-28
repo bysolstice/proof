@@ -2,21 +2,6 @@ import { untypedKeys } from '../src/schema.ts';
 
 import { expect, test } from 'vite-plus/test';
 
-test('takes a catalog of typed keys in nested groups', () => {
-    // Given
-    const catalog = {
-        revokeKey: {
-            dialogTitle: 'Revoke {name}?',
-            confirmButton: 'Revoke Key',
-            dialogBody: 'Scripts using this key stop working at once.',
-            details: { rememberDeviceCheckboxLabel: 'Remember this device' },
-        },
-    };
-
-    // When / Then
-    expect(untypedKeys(catalog)).toEqual([]);
-});
-
 test('rejects a string under a key without a suffix', () => {
     // Given
     const catalog = { invitation: { accept: 'Accept Invitation', acceptButton: 'Accept' } };

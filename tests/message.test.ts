@@ -101,6 +101,18 @@ describe('Message', () => {
         ]);
     });
 
+    test('reports a gendered pronoun inside a tag', () => {
+        // When / Then
+        expect(checks('<link>Ask her</link> to sign in.')).toEqual(['Solstice.Pronouns']);
+    });
+
+    test('takes a pronoun select inside a tag', () => {
+        // When / Then
+        expect(checks('<link>Ask {pronoun, select, female {her} male {him} other {them}}</link> to sign in.')).toEqual(
+            [],
+        );
+    });
+
     test('takes a gendered pronoun inside a pronoun select and words that only contain one', () => {
         // When / Then
         expect(checks('Ask {pronoun, select, female {her} male {him} other {them}} to sign in here.')).toEqual([]);

@@ -1,6 +1,5 @@
 # Source: ADR 0003, after Apple's HIG for alerts
-# (https://developer.apple.com/design/human-interface-guidelines/alerts): a title
-# ends with no punctuation, or with a question mark when it asks.
+# (https://developer.apple.com/design/human-interface-guidelines/alerts).
 extends: existence
 message: "End a title with nothing, or with a question mark when it asks: remove '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings
@@ -23,9 +22,15 @@ tests:
       {"emptyTitle": "No API Keys Yet."}
     want: |
       1:32:Solstice.TitleEnding:End a title with nothing, or with a question mark when it asks: remove '.'.
-  - name: takes a question mark
-    format: json
-    view: Solstice
+  - name: flags a period on a heading in Markdown
+    format: md
     input: |
-      {"revokeDialogTitle": "Revoke Raycast?"}
+      ## Using It in an App.
+    contains: Solstice.TitleEnding
+  - name: takes a heading that asks, above a sentence in Markdown
+    format: md
+    input: |
+      ## Why Typed Keys?
+
+      The body ends with a period.
     want: ''

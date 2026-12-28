@@ -1,4 +1,4 @@
-# Source: Solstice decision (COPY.md). A title has at most 40 characters.
+# Source: Solstice decision (COPY.md).
 extends: script
 message: 'This has %s characters. Keep it to %s or fewer.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#length

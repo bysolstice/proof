@@ -14,7 +14,7 @@ Most design systems use sentence case for every interface string: Material, Prim
 
 Most guides also decide ending punctuation by grammar: a full sentence ends with a period, and a fragment doesn't. Neither a linter nor an agent can tell the two apart reliably.
 
-Which strings are Title Case, which end with punctuation, and how is Title Case applied?
+Which strings are Title Case, which end with punctuation, and how does Title Case apply?
 
 ## Decision Drivers
 
@@ -40,7 +40,7 @@ Title Case covers everything that names something: page, dialog, alert, section,
 
 The ending follows the element type, not the grammar. Descriptions, hints, errors, and the bodies of alerts, dialogs, empty states, and notifications end with a period. Everything else has no ending, except a title that asks, which ends with a question mark. An ellipsis marks a button or menu item that opens a step, a loading state, and a prompt placeholder.
 
-A title is always a fragment and never has a subject, so it never reads as a headline ("A Problem on Our End," not "We Hit a Snag").
+A title is always a fragment and never has a subject, so it never reads as a headline ("A Problem on Our End," not `We Hit a Snag`).
 
 Title Case follows Apple. Prepositions of four letters or fewer stay lowercase, and longer ones are capitalized. A phrasal verb's particle is capitalized. "Is," "It," and "Be" are capitalized, and "as" is lowercase everywhere but the first word. Both parts of a hyphenated word are capitalized except "Built-in" and "Plug-in." Neither of Vale's built-in styles matches it, so the check is a `script` rule with a list of phrasal verbs.
 
@@ -55,23 +55,23 @@ Tooltips break an explicit Apple rule. Apple writes them in sentence case becaus
 
 ## Pros and Cons of the Options
 
-### Sentence case everywhere
+### Sentence Case Everywhere
 
-- Good, because it is one rule, and Carbon argues Title Case "is difficult to implement consistently across an organization."
+- Good, because it's one rule, and Carbon argues Title Case "is difficult to implement consistently across an organization."
 - Bad, because it reads worse on Solstice's own screens, and typed keys remove the consistency problem Carbon describes.
 
-### Apple's minimum
+### Apple's Minimum
 
 - Bad, because headings in sentence case sat oddly next to Title Case buttons on the same card.
 
 ### Vercel's
 
-- Bad, because it leaves menus, tabs, and nav in sentence case beside Title Case buttons. Vercel also labels it a brand preference, and its AGENTS.md drops the rule.
+- Bad, because it leaves menus, tabs, and nav in sentence case beside Title Case buttons. Vercel also labels it a brand preference, and its `AGENTS.md` drops the rule.
 
-### Title Case wherever it can go
+### Title Case Wherever It Can Go
 
-- Bad, because statements in Title Case read badly: "An Invoice Is Paid," "I Agree to the Terms of Service."
+- Bad, because statements in Title Case read badly: `An Invoice Is Paid`, `I Agree to the Terms of Service`.
 
 ### AP and Chicago
 
-- Bad, because AP capitalizes four-letter prepositions ("Sign In With a Passkey"), and Chicago lowercases long ones ("Learn about Integrations").
+- Bad, because AP capitalizes four-letter prepositions (`Sign In With a Passkey`), and Chicago lowercases long ones (`Learn about Integrations`).

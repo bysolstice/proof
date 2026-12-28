@@ -1,7 +1,6 @@
 # Copied from errata-ai/Microsoft, Microsoft/Contractions.yml at e727233
 # (https://github.com/errata-ai/Microsoft/blob/e7272332e5de6c515c2d9a5df212f3ccfb65ee9b/Microsoft/Contractions.yml).
 # Copyright (c) 2018 - 2019 Joseph Kato. MIT License; see THIRD-PARTY-NOTICES.md.
-# Changed: each suggestion uses a curly apostrophe, as Solstice.Quotes requires.
 # Source: Microsoft Writing Style Guide, "use contractions"
 # (https://learn.microsoft.com/en-us/style-guide/word-choice/use-contractions).
 extends: substitution
@@ -56,15 +55,13 @@ swap:
 
   will not: won’t
 tests:
-  - name: flags a spelled-out negative
-    format: json
-    view: Solstice
+  - name: flags a spelled-out negative in Markdown
+    format: md
     input: |
-      {"revokeDialogBody": "You cannot undo this."}
-    contains: "Use 'can’t' instead of 'cannot'."
-  - name: takes a contraction
-    format: json
-    view: Solstice
+      The command does not sync twice.
+    contains: "Use 'doesn’t' instead of 'does not'."
+  - name: takes a contraction with a straight apostrophe, and it is before a period, in Markdown
+    format: md
     input: |
-      {"revokeDialogBody": "You can’t undo this."}
+      The command doesn't sync twice. The rule is what it is.
     want: ''

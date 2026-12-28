@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). A keyboard shortcut is drawn by Summit's
-# Shortcut component, and a sentence takes a {shortcut} placeholder.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Don't spell out '%s'. Use a {shortcut} placeholder."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#values

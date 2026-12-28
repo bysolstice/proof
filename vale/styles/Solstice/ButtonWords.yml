@@ -1,6 +1,5 @@
 # Source: Apple's HIG for alerts
-# (https://developer.apple.com/design/human-interface-guidelines/alerts), made
-# strict: a button names its action, never OK, Submit, Yes, or No.
+# (https://developer.apple.com/design/human-interface-guidelines/alerts).
 extends: existence
 message: "'%s' doesn't say what the button does. Name the action, such as 'Revoke Key.'"
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#buttons

@@ -1,0 +1,29 @@
+# Copied from errata-ai/Microsoft, Microsoft/Quotes.yml at e727233
+# (https://github.com/errata-ai/Microsoft/blob/e7272332e5de6c515c2d9a5df212f3ccfb65ee9b/Microsoft/Quotes.yml).
+# Copyright (c) 2018 - 2019 Joseph Kato. MIT License; see THIRD-PARTY-NOTICES.md.
+# Source: Purdue OWL, "More Quotation Mark Rules"
+# (https://owl.purdue.edu/owl/general_writing/punctuation/quotation_marks/more_quotation_mark_rules.html).
+extends: existence
+message: "Put the period or comma inside the closing quote: '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
+level: error
+nonword: true
+tokens:
+  - '["“][^"”“]+["”][.,]'
+tests:
+  - name: flags a period outside the closing quote
+    format: json
+    view: Solstice
+    input: |
+      {"searchEmptyBody": "No key matches “Raycast”."}
+    contains: Solstice.QuotePunctuation
+  - name: flags a comma outside the closing quote in Markdown
+    format: md
+    input: |
+      Write "Is", "It," and "Be."
+    contains: Solstice.QuotePunctuation
+  - name: takes periods and commas inside the closing quote
+    format: md
+    input: |
+      Write "Is," "It," and "Be."
+    want: ''

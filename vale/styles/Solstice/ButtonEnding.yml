@@ -1,7 +1,5 @@
 # Source: Apple's HIG for menus
-# (https://developer.apple.com/design/human-interface-guidelines/menus): a
-# button or menu item ends with no punctuation, or with an ellipsis when it
-# opens a step that asks for more before the action completes.
+# (https://developer.apple.com/design/human-interface-guidelines/menus).
 extends: existence
 message: "End this with nothing, or with an ellipsis when it opens a step: remove '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings

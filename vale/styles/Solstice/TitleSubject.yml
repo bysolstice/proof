@@ -1,4 +1,4 @@
-# Source: ADR 0003. A title is a fragment and never has a subject.
+# Source: ADR 0003.
 extends: existence
 message: "Write the title as a fragment, with no subject: '%s' goes in the body."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#titles

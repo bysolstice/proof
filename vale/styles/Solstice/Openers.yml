@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). A title is a noun phrase, and a message
-# has a subject: "We couldn’t save your changes."
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Don't open with '%s'. Give a title a noun phrase, and a message a subject."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#words

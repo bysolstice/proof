@@ -1,7 +1,5 @@
 # Source: Apple Style Guide, "sentence-style capitalization"
-# (https://support.apple.com/guide/applestyleguide/s-apsge70df12b/web): capitalize
-# only the first letter of the first word, proper nouns, and proper adjectives.
-# Proper nouns come from the app's vocabulary.
+# (https://support.apple.com/guide/applestyleguide/s-apsge70df12b/web).
 extends: script
 message: "Write this in sentence case: '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#sentence-case

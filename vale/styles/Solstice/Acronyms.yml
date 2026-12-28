@@ -1,6 +1,4 @@
-# Source: Solstice decision (COPY.md). Copy uses only the acronyms in the
-# Solstice vocabulary, which every app shares, and those in the app's own
-# vocabulary. Vale adds both to the exceptions. A plural takes a bare s.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "'%s' isn't an allowed acronym. Spell it out or add it to the app's vocabulary."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#acronyms
@@ -9,21 +7,25 @@ scope: text
 tokens:
   - '(?=(?:\d*[A-Z]){2})[A-Z\d]+s?'
 tests:
-  - name: flags an acronym off the list
+  - name: flags two capitals together
     format: json
     view: Solstice
     input: |
-      {"exportButton": "Export XLSX"}
+      {"planDescription": "Choose plan BC."}
+    contains: "'BC'"
+  - name: takes a single capital
+    format: json
+    view: Solstice
+    input: |
+      {"planDescription": "Choose plan B or plan C."}
+    want: ''
+  - name: flags an acronym off the list in Markdown
+    format: md
+    input: |
+      Export the catalog as XLSX.
     contains: "'XLSX'"
-  - name: flags a word in all caps
-    format: json
-    view: Solstice
+  - name: takes words with one capital in Markdown
+    format: md
     input: |
-      {"revokeDialogBody": "This is PERMANENT."}
-    contains: "'PERMANENT'"
-  - name: takes words with one capital
-    format: json
-    view: Solstice
-    input: |
-      {"deviceHint": "Use your iPhone to sign in to Northwind."}
+      Sign in to Northwind with your iPhone.
     want: ''

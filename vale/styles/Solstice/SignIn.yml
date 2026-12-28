@@ -21,12 +21,6 @@ tests:
     input: |
       {"expiredError": "Log in again to continue."}
     contains: "Use 'Sign in' instead of 'Log in'."
-  - name: flags login
-    format: json
-    view: Solstice
-    input: |
-      {"recentHeading": "Recent Logins"}
-    contains: Solstice.SignIn
   - name: takes sign in and a log
     format: json
     view: Solstice

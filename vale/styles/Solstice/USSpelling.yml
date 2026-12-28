@@ -1,6 +1,5 @@
 # Copied from mui/mui-public, packages/code-infra/vale/styles/MUI/NoBritish.yml at 02cb041
-# (https://github.com/mui/mui-public/blob/02cb0418035cbc0ba7cc23d1ac1c59211107ec03/packages/code-infra/vale/styles/MUI/NoBritish.yml),
-# without its swap of "bellow" for "below," which are two words.
+# (https://github.com/mui/mui-public/blob/02cb0418035cbc0ba7cc23d1ac1c59211107ec03/packages/code-infra/vale/styles/MUI/NoBritish.yml).
 # Copyright (c) 2019 Material-UI SAS. MIT License; see THIRD-PARTY-NOTICES.md.
 # Source: US spelling, by Merriam-Webster (https://www.merriam-webster.com).
 extends: substitution
@@ -115,15 +114,13 @@ swap:
   wilful: willful
   yoghurt: yogurt
 tests:
-  - name: flags a British spelling
-    format: json
-    view: Solstice
+  - name: flags a British spelling in Markdown
+    format: md
     input: |
-      {"themeLabel": "Accent Colour"}
-    contains: "Use the US spelling 'color' instead of 'Colour'."
-  - name: takes the US spelling
-    format: json
-    view: Solstice
+      Pick the colour of each heading.
+    contains: "Use the US spelling 'color' instead of 'colour'."
+  - name: takes the US spelling in Markdown
+    format: md
     input: |
-      {"themeLabel": "Accent Color"}
+      Pick the color of each heading.
     want: ''

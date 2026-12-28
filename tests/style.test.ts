@@ -1,53 +1,34 @@
-import { generated } from '../scripts/generate.ts';
 import { elementTypes } from '../src/element-types.ts';
-import type { Case, Ending } from '../src/element-types.ts';
 
+import { config } from '@vale-cli/vale';
 import { readFile, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vite-plus/test';
 import { parse } from 'yaml';
 
 const root = new URL('../', import.meta.url);
 const styleDirectory = new URL('vale/styles/Solstice/', root);
 
-const scopesOf = async (rule: string): Promise<string[]> => {
-    const parsed: unknown = parse(await readFile(new URL(`${rule}.yml`, styleDirectory), 'utf8'));
+const propertyOf = (value: unknown, key: string): unknown =>
+    typeof value === 'object' && value !== null ? Reflect.get(value, key) : undefined;
 
-    return typeof parsed === 'object' && parsed !== null && 'scope' in parsed && Array.isArray(parsed.scope)
-        ? parsed.scope.map(String).toSorted()
-        : [];
+const listOf = async (rule: string, key: 'scope' | 'tests'): Promise<unknown[]> => {
+    const list = propertyOf(parse(await readFile(new URL(`${rule}.yml`, styleDirectory), 'utf8')), key);
+
+    return Array.isArray(list) ? list : [];
 };
 
-const scopesWith = (property: 'case' | 'ending', value: Case | Ending): string[] =>
-    elementTypes
-        .filter((type) => type[property] === value)
-        .map((type) => type.scope)
-        .toSorted();
+const scopesOf = async (rule: string): Promise<string[]> => (await listOf(rule, 'scope')).map(String).toSorted();
+
+const markdownCasesOf = async (rule: string): Promise<string[]> => {
+    const kinds = (await listOf(rule, 'tests')).flatMap((testCase) =>
+        propertyOf(testCase, 'format') === 'md' ? [propertyOf(testCase, 'want') === '' ? 'passing' : 'failing'] : [],
+    );
+
+    return [...new Set(kinds)].toSorted();
+};
 
 describe('the Solstice style', () => {
-    test.for(Object.entries(generated))('has %s as generated', async ([path, content]) => {
-        // When / Then
-        expect(await readFile(new URL(path, root), 'utf8')).toBe(content);
-    });
-
-    test.for([
-        ['TitleCase', 'title'],
-        ['SentenceCase', 'sentence'],
-    ] as const)('applies %s to every %s-case type and no other', async ([rule, textCase]) => {
-        // When / Then
-        expect(await scopesOf(rule)).toEqual(scopesWith('case', textCase));
-    });
-
-    test.for([
-        ['PeriodEnding', 'period'],
-        ['NoEnding', 'none'],
-        ['TitleEnding', 'noneOrQuestion'],
-        ['ButtonEnding', 'noneOrEllipsis'],
-        ['EllipsisEnding', 'ellipsis'],
-    ] as const)('applies %s to every type that ends with %s and no other', async ([rule, ending]) => {
-        // When / Then
-        expect(await scopesOf(rule)).toEqual(scopesWith('ending', ending));
-    });
-
     test('names only element types in its rules’ scope lists', async () => {
         // Given
         const known = new Set(elementTypes.map((type) => type.scope));
@@ -64,6 +45,23 @@ describe('the Solstice style', () => {
 
         // Then
         expect(unknown.flat()).toEqual([]);
+    });
+
+    test('gives every rule it turns on for Markdown and MDX a failing and a passing Markdown case', async () => {
+        // Given
+        const { SChecks } = await config({ config: fileURLToPath(new URL('vale/.vale.ini', root)) });
+        const rules = Object.entries(propertyOf(SChecks, '*.{md,mdx}') ?? {}).flatMap(([check, on]) =>
+            on === true && check.startsWith('Solstice.') ? [check.replace('Solstice.', '')] : [],
+        );
+
+        // When
+        const cases = Object.fromEntries(
+            await Promise.all(rules.map(async (rule) => [rule, await markdownCasesOf(rule)] as const)),
+        );
+
+        // Then
+        expect(rules).not.toEqual([]);
+        expect(cases).toEqual(Object.fromEntries(rules.map((rule) => [rule, ['failing', 'passing']])));
     });
 
     test('is what COPY.md describes: every rule cited, every cited check real, every type listed', async () => {

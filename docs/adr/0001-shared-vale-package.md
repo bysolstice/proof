@@ -10,7 +10,7 @@ informed: none
 
 ## Context and Problem Statement
 
-Solstice builds Summit, Orbit, and Hyphen, and agents write most of their interface copy. The rules for that copy lived in one app's AGENTS.md and in briefs, and nothing checked them, so case, punctuation, and wording drifted between screens and between apps.
+Solstice builds Summit, Orbit, and Hyphen, and agents write most of their interface copy. The rules for that copy lived in one app's `AGENTS.md` and in briefs, and nothing checked them, so case, punctuation, and wording drifted between screens and between apps.
 
 Where do the rules live, and what enforces them?
 
@@ -39,7 +39,7 @@ How apps install it:
 
 Chosen options: "Vale, with our own rules in a package" and "an npm package." This public repository holds `COPY.md`, which states every rule and marks the ones no tool checks, and the npm package `@bysolstice/proof`. The package carries the Vale style `Solstice`, the command that lints catalogs (ADR 0002), and Vale itself through `@vale-cli/vale`. Each app installs it as a dev dependency, points `Packages` in its `.vale.ini` at the style inside `node_modules`, and lists `BasedOnStyles = Solstice`. The lint command runs `vale sync` when the package has changed, so the app never runs it. A rule changes here and reaches an app when the app updates the package.
 
-The package installs every rule an app runs, and apps list no other style. A rule from another Vale package is copied into `Solstice`, with its source cited in the rule file, only when we change it or can't install it, as with the rules from Microcopy, Microsoft, and Google. Rules we take unchanged come from their own package, installed through ours: the package's `.vale.ini` lists alex's release URL, pinned to its SHA-256 digest, under `Packages`, and turns on the alex rules we use one by one, so `vale sync` installs alex beside `Solstice` and an app can still turn any of them off. A package's rules can't be turned on with `BasedOnStyles` there, because the app's `BasedOnStyles = Solstice` replaces it.
+The package installs every rule an app runs, and apps list no other style. A rule from another Vale package is copied into `Solstice`, with its source cited in the rule file, only when we change it or can't install it, as with the rules from Microcopy, Microsoft, and Google. Rules we take unchanged come from their own package, installed through ours: the package's `.vale.ini` lists alex's release URL, pinned to its SHA-256 digest, under `Packages` and turns on the alex rules we use one by one, so `vale sync` installs alex beside `Solstice` and an app can still turn any of them off. A package's rules can't be turned on with `BasedOnStyles` there, because the app's `BasedOnStyles = Solstice` replaces it.
 
 ### Consequences
 
@@ -52,12 +52,12 @@ The package installs every rule an app runs, and apps list no other style. A rul
 
 ## Pros and Cons of the Options
 
-### A release archive pinned by URL
+### A Release Archive Pinned by URL
 
-- Good, because it is how most Vale packages are published.
+- Good, because it's how most Vale packages are published.
 - Bad, because a Node command inside a Vale archive has no precedent, and each app would pin Vale separately.
 
-### Vale, with the Microsoft, Google, or community Apple packages
+### Vale, with the Microsoft, Google, or Community Apple Packages
 
 - Bad, because the Microsoft and Google packages contradict their own guides in 11 places, and neither checks the case of buttons or labels.
 - Bad, because the community Apple package fails to load in current Vale and flags correct text, such as "iPhone."
@@ -73,8 +73,8 @@ The package installs every rule an app runs, and apps list no other style. A rul
 
 ### Vercel's `title`
 
-- Bad, because it lowercases the particle of a phrasal verb ("Sign in with a Passkey") and covers capitalization only.
+- Bad, because it lowercases the particle of a phrasal verb (`Sign in with a Passkey`) and covers capitalization only.
 
-### Written rules only
+### Written Rules Only
 
 - Bad, because agents write most of the copy, and drift is what prompted this.

@@ -1,0 +1,43 @@
+# Source: Solstice decision (COPY.md).
+extends: script
+message: "Write this in Title Case: '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#docs
+level: error
+scope: heading & ~json
+setup: |
+  title_case := import("Solstice/lib/title-case")
+script: |
+  matches := title_case.over(scope, vocab)
+tests:
+  - name: flags a heading in sentence case
+    format: md
+    input: |
+      ## Using it in an app
+    contains: "'Using It in an App'"
+  - name: flags a heading with a code span, without a fix that would lose the code
+    format: md
+    input: |
+      ## The `proof` command
+    want: |
+      1:4:Solstice.HeadingCase:Write this in Title Case.
+  - name: takes a heading in Title Case and leaves link text alone
+    format: md
+    input: |
+      ## Using It in an App
+
+      Add a [vocabulary of its own](https://vale.sh/docs/keys/vocab).
+    want: ''
+  - name: flags a heading in sentence case in MDX
+    format: mdx
+    input: |
+      import { Callout } from './callout'
+
+      ## Using it in an app
+    contains: "'Using It in an App'"
+  - name: takes a heading in Title Case above a component in MDX
+    format: mdx
+    input: |
+      ## Using It in an App
+
+      <Callout type="note">see the setup guide first</Callout>
+    want: ''

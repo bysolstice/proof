@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). Copy speaks to the person as "you" and
-# "my" belongs only to consent in the person's own voice.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Use 'your' or no pronoun instead of '%s' unless the person is speaking."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#voice

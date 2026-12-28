@@ -1,0 +1,118 @@
+text := import("text")
+
+lowercase := {}
+for w in text.fields("a an the and but or nor for yet so as amid at atop by from in into of off on onto out over per than till to up upon via with") {
+  lowercase[w] = true
+}
+
+phrasal := {}
+for line in [
+  "back backs backing backed | up",
+  "carry carries carrying carried | over",
+  "check checks checking checked | in out",
+  "clean cleans cleaning cleaned | up",
+  "fill fills filling filled | in out",
+  "follow follows following followed | up",
+  "hand hands handing handed | off over",
+  "log logs logging logged | in out",
+  "look looks looking looked | up",
+  "opt opts opting opted | in out",
+  "pick picks picking picked | up",
+  "roll rolls rolling rolled | out",
+  "set sets setting | up",
+  "sign signs signing signed | in out up",
+  "start starts starting started | up",
+  "switch switches switching switched | on off",
+  "take takes taking took taken | over",
+  "top tops topping topped | up",
+  "turn turns turning turned | on off",
+  "zoom zooms zooming zoomed | in out"
+] {
+  halves := text.split(line, " | ")
+  for form in text.fields(halves[0]) {
+    for particle in text.fields(halves[1]) {
+      phrasal[form + " " + particle] = true
+    }
+  }
+}
+
+hyphenated := {"built-in": "Built-in", "plug-in": "Plug-in"}
+
+word_pattern := `\{[^{}]*\}|[\p{L}\p{N}][\p{L}\p{N}’'-]*`
+
+keeps_case := func(w, accepted) {
+  if text.has_prefix(w, "{") || text.re_match(`\p{L}\p{Lu}`, w) {
+    return true
+  }
+  for term in accepted {
+    if term == w {
+      return true
+    }
+  }
+  return false
+}
+
+first_letter := func(w) {
+  return text.re_find(`^.`, w, 1)[0][0].text
+}
+
+capitalized := func(w) {
+  first := first_letter(w)
+  return text.to_upper(first) + w[len(first):]
+}
+
+lowered := func(w) {
+  first := first_letter(w)
+  return text.to_lower(first) + w[len(first):]
+}
+
+title_word := func(words, i, after_colon) {
+  w := words[i].text
+  lower := text.to_lower(w)
+  if !is_undefined(hyphenated[lower]) {
+    return hyphenated[lower]
+  }
+  if text.contains(w, "-") {
+    parts := []
+    for part in text.split(w, "-") {
+      parts = append(parts, part == "" ? part : capitalized(part))
+    }
+    return text.join(parts, "-")
+  }
+  if i == 0 || after_colon {
+    return capitalized(w)
+  }
+  if lower == "as" {
+    return lowered(w)
+  }
+  if i == len(words) - 1 || phrasal[text.to_lower(words[i - 1].text) + " " + lower] {
+    return capitalized(w)
+  }
+  return lowercase[lower] ? lowered(w) : capitalized(w)
+}
+
+export {
+  over: func(scope, vocab) {
+    words := []
+    for m in text.re_find(word_pattern, scope, -1) {
+      words = append(words, m[0])
+    }
+    want := ""
+    at := 0
+    for i, w in words {
+      before := text.trim_space(scope[at:w.begin])
+      written := keeps_case(w.text, vocab) ? w.text : title_word(words, i, text.has_suffix(before, ":"))
+      want += scope[at:w.begin] + written
+      at = w.end
+    }
+    want += scope[at:]
+    if want == scope {
+      return []
+    }
+    has_masked_code_span := text.contains(scope, "*")
+    if has_masked_code_span {
+      return [{begin: 0, end: len(scope), message: "Write this in Title Case."}]
+    }
+    return [{begin: 0, end: len(scope), args: [want], fix: want}]
+  }
+}

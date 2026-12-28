@@ -1,4 +1,4 @@
-# Source: Solstice decision (COPY.md). A tooltip has at most 75 characters.
+# Source: Solstice decision (COPY.md).
 extends: script
 message: 'This has %s characters. Keep it to %s or fewer.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#length

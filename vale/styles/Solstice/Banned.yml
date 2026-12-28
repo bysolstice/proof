@@ -22,23 +22,13 @@ tokens:
   - nothing here
   - no data
 tests:
-  - name: flags please and successfully
-    format: json
-    view: Solstice
+  - name: flags a banned word in Markdown prose
+    format: md
     input: |
-      {"savedToast": "Please wait while it saves successfully"}
-    contains:
-      - "'Please'"
-      - "'successfully'"
-  - name: flags invalid
-    format: json
-    view: Solstice
+      Simply run the command.
+    contains: "'Simply'"
+  - name: takes a banned word in a code span in Markdown
+    format: md
     input: |
-      {"emailError": "Invalid email address."}
-    contains: "'Invalid'"
-  - name: leaves plain words alone
-    format: json
-    view: Solstice
-    input: |
-      {"emailError": "Enter an email address, such as ada@example.com."}
+      Run `just check` to lint.
     want: ''

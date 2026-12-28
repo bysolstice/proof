@@ -11,7 +11,7 @@ A spec is a project. A ticket is an issue, in its spec's project or, where it ha
 - A project follows one of the project templates, `Feature`, `Technical`, `Design`, or `Launch`, and keeps the template's headings.
 - Applying a template also creates its preset issues, such as `Write Project Spec`. A project whose spec is already written is created without the template, with the template's headings in its description and the template's milestones added to it.
 - Its spec is brief: the why, the what, and the how.
-- It is scoped to one to three weeks of work. One that cannot be scoped down is broken into stages.
+- It's scoped to one to three weeks of work. One that can't be scoped down is broken into stages.
 - It has one lead, who writes its spec and answers for its delivery.
 - Its name is a short Title Case noun phrase for the area it covers.
 - It gets an icon and a color that suit it. The icon is one of Linear's icons, never an emoji.
@@ -21,26 +21,27 @@ A spec is a project. A ticket is an issue, in its spec's project or, where it ha
 ### Issues
 
 - An issue is written on an issue template, `General` unless another fits, and keeps the template's headings.
-- It is one concrete task with a defined outcome, scoped as small as possible.
+- It's one concrete task with a defined outcome, scoped as small as possible.
 - It has one assignee.
-- An item under Requirements or To Do is a lowercase fragment with no period. A first word that is a code name, a proper noun, or a glossary term keeps its capital.
-- Its title is short Title Case and names what is built.
+- An item under Requirements or To Do is a lowercase fragment with no period. A first word that's a code name, a proper noun, or a glossary term keeps its capital.
+- Its title is short Title Case and names what's built.
 - It carries one `type` label and one `area` label, plus any other label that applies.
 - It carries no triage label.
-- It is estimated in T-shirt sizes, XS to XL.
+- It's estimated in T-shirt sizes, XS to XL.
 - It carries a priority, Medium unless another fits.
 - It holds no user stories.
 
 ### Pull Requests
 
 - A pull request is titled with its issue, `S-123: Issue Title`, and the key links the two.
-- It is squash-merged, so the commit on `main` carries the same title.
+- It's squash-merged, so the commit on `main` carries the same title.
 - A commit on its branch is conventional, with the issue as its scope: `feat(S-123): …`.
 - Work with no issue stays plain conventional: `build(deps): …`.
 
 ### Mentions
 
-- A project or an issue is mentioned in a description with a tag that carries the record's `uuid` and `url`. A Markdown link or a bare URL renders as a plain link.
+A project or an issue is mentioned in a description with a tag that carries the record's `uuid` and `url`. A Markdown link or a bare URL renders as a plain link.
+
 - A project: `<project id="UUID" label="Name" href="URL/overview" />`
 - An issue: `<issue id="UUID" label="S-123" href="URL" />`
 
@@ -50,26 +51,26 @@ A spec is a project. A ticket is an issue, in its spec's project or, where it ha
 
 | Status      | Type      | Meaning                                                                                                 |
 | ----------- | --------- | ------------------------------------------------------------------------------------------------------- |
-| Backlog     | backlog   | It exists, and its spec is not written.                                                                 |
+| Backlog     | backlog   | It exists, and its spec isn't written.                                                                  |
 | Planned     | planned   | Its spec is written from gathered requirements, but its lead still has to read it and scope the issues. |
 | Scoping     | started   | Its spec is being divided into issues.                                                                  |
 | In Progress | started   | Its issues are being built.                                                                             |
 | Maintenance | started   | It has shipped, and fixes from its release are still coming in. It moves to Completed once they stop.   |
 | Completed   | completed | Its issues have been closed.                                                                            |
-| Canceled    | canceled  | It will not be built.                                                                                   |
+| Canceled    | canceled  | It won't be built.                                                                                      |
 
 ### Issues
 
 | Status      | Type      | Meaning                                                                |
 | ----------- | --------- | ---------------------------------------------------------------------- |
-| Backlog     | backlog   | A new issue is created here. It waits here until it is scoped.         |
-| To Do       | unstarted | It is scoped and ready to start.                                       |
-| In Progress | started   | It is being worked on.                                                 |
+| Backlog     | backlog   | A new issue is created here. It waits here until it's scoped.          |
+| To Do       | unstarted | It's scoped and ready to start.                                        |
+| In Progress | started   | It's being worked on.                                                  |
 | In Review   | started   | Its pull request is open.                                              |
 | Approved    | started   | Its pull request is approved and not yet merged.                       |
 | Done        | completed | Its pull request is merged, or its work is finished where it has none. |
-| Canceled    | canceled  | It will not be done.                                                   |
-| Duplicate   | duplicate | It is covered by another issue.                                        |
+| Canceled    | canceled  | It won't be done.                                                      |
+| Duplicate   | duplicate | It's covered by another issue.                                         |
 
 ## Priorities
 
@@ -78,8 +79,8 @@ A spec is a project. A ticket is an issue, in its spec's project or, where it ha
 | Urgent   | Something is broken for users, or security, billing, or data is at risk. It interrupts the work in hand. |
 | High     | It blocks other issues or the work of the current cycle.                                                 |
 | Medium   | Scoped work with nothing pressing on it.                                                                 |
-| Low      | It is worth doing, and nothing waits on it.                                                              |
-| None     | It is not prioritized yet.                                                                               |
+| Low      | It's worth doing, and nothing waits on it.                                                               |
+| None     | It isn't prioritized yet.                                                                                |
 
 ## Workflow
 
@@ -87,7 +88,7 @@ A spec is a project. A ticket is an issue, in its spec's project or, where it ha
 | ---------------------------------- | ----------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------- |
 | Create Project from Template       | None                                                  | Backlog     | `Write Project Spec` is created with it, plus `Explore Designs` on a `Feature` project |
 | Gather Requirements and Write Spec | `/grill-with-docs` and `/to-spec` in the same session | Planned     | `Write Project Spec` is In Progress, then Done                                         |
-| Scope Tickets                      | `/to-tickets` in a new session                        | Scoping     | The tickets are created in Backlog and move to To Do once they are scoped              |
+| Scope Tickets                      | `/to-tickets` in a new session                        | Scoping     | The tickets are created in Backlog and move to To Do once they're scoped               |
 | Build                              | None                                                  | In Progress | The tickets move from To Do to Done                                                    |
 | Finish                             | None                                                  | Completed   | The tickets are closed                                                                 |
 

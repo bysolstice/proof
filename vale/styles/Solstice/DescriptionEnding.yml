@@ -1,0 +1,30 @@
+# Source: ADR 0003.
+extends: existence
+message: 'End a description with a period, or with a question mark when it asks.'
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings
+level: error
+scope:
+  - description
+nonword: true
+raw:
+  - '(?:[^.?”]|[^.?]”)$'
+tests:
+  - name: flags a description with no ending
+    format: json
+    view: Solstice
+    input: |
+      {"keysDescription": "Keys let scripts call the API"}
+    want: |
+      1:50:Solstice.DescriptionEnding:End a description with a period, or with a question mark when it asks.
+  - name: takes a question mark on a description that asks
+    format: json
+    view: Solstice
+    input: |
+      {"signUpDescription": "New to Orbit?"}
+    want: ''
+  - name: takes a period
+    format: json
+    view: Solstice
+    input: |
+      {"keysDescription": "Keys let scripts call the API."}
+    want: ''

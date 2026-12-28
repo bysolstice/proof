@@ -4,7 +4,6 @@ message: 'End this with a period.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings
 level: error
 scope:
-  - description
   - hint
   - error
   - alertBody
@@ -19,13 +18,13 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"renameDescription": "The key is now called “Deploy”"}
+      {"renameHint": "The key is now called “Deploy”"}
     contains: Solstice.PeriodEnding
   - name: takes a period before a closing quote
     format: json
     view: Solstice
     input: |
-      {"renameDescription": "The key is now called “Deploy.”"}
+      {"renameHint": "The key is now called “Deploy.”"}
     want: ''
   - name: flags a body without a period
     format: json

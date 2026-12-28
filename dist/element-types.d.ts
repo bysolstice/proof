@@ -1,5 +1,5 @@
 export type Case = 'title' | 'sentence' | 'asTyped';
-export type Ending = 'none' | 'noneOrQuestion' | 'noneOrEllipsis' | 'ellipsis' | 'period';
+export type Ending = 'none' | 'noneOrQuestion' | 'noneOrEllipsis' | 'ellipsis' | 'period' | 'periodOrQuestion';
 export declare class ElementType {
     readonly name: string;
     readonly case: Case;

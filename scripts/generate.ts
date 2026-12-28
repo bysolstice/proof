@@ -27,6 +27,7 @@ const scopes: Record<string, (type: ElementType) => boolean> = {
     TitleCase: (type) => type.case === 'title',
     SentenceCase: (type) => type.case === 'sentence',
     PeriodEnding: (type) => type.ending === 'period',
+    DescriptionEnding: (type) => type.ending === 'periodOrQuestion',
     NoEnding: (type) => type.ending === 'none',
     TitleEnding: (type) => type.ending === 'noneOrQuestion',
     ButtonEnding: (type) => type.ending === 'noneOrEllipsis',

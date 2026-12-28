@@ -17,35 +17,36 @@ Each rule ends with the check that enforces it, such as `Solstice.TitleCase`. A 
 
 ## Element Types
 
-| Type                     | Key suffix                                                 | Case     | Ending                         | Example                                      |
-| ------------------------ | ---------------------------------------------------------- | -------- | ------------------------------ | -------------------------------------------- |
-| Page title               | `PageTitle`                                                | Title    | none, `?` when it asks         | Business Details                             |
-| Dialog, alert title      | `DialogTitle`, `AlertTitle`                                | Title    | none, `?` when it asks         | Revoke Raycast?                              |
-| Section heading          | `Heading`                                                  | Title    | none, `?` when it asks         | Language and Region                          |
-| Empty-state title        | `EmptyTitle`                                               | Title    | none, `?` when it asks         | No API Keys Yet                              |
-| Notification title       | `NotificationTitle`                                        | Title    | none, `?` when it asks         | Invitation Accepted                          |
-| Button                   | `Button`                                                   | Title    | none, `…` when it opens a step | Create API Key…                              |
-| Loading button           | `LoadingButton`                                            | Title    | `…`                            | Sending Invites…                             |
-| Link acting as a button  | `Link`                                                     | Title    | none                           | Back to Northwind Studio                     |
-| Menu title               | `MenuTitle`                                                | Title    | none                           | Sort By                                      |
-| Menu item                | `MenuItem`                                                 | Title    | none, `…` when it opens a step | Change Role…                                 |
-| Tab, segment             | `Tab`, `Segment`                                           | Title    | none                           | Pending Invitations                          |
-| Nav group, nav item      | `NavGroup`, `NavItem`                                      | Title    | none                           | Plan and Billing                             |
-| Column heading           | `Column`                                                   | Title    | none                           | Last Used                                    |
-| Form field label         | `Label`                                                    | Title    | none                           | Email Addresses                              |
-| Settings row label       | `RowLabel`                                                 | Title    | none                           | First Day of the Week                        |
-| Tooltip                  | `Tooltip`                                                  | Title    | none                           | Copy Key ID                                  |
-| Status                   | `Status`                                                   | Title    | none                           | Past Due                                     |
-| Checkbox, switch label   | `CheckboxLabel`, `SwitchLabel`                             | sentence | none                           | Remember this device                         |
-| Metadata                 | `Metadata`                                                 | sentence | none                           | Invited by Leonard Hettinger                 |
-| Description, hint, error | `Description`, `Hint`, `Error`                             | sentence | `.`                            | Separate addresses with commas.              |
-| Body                     | `AlertBody`, `DialogBody`, `EmptyBody`, `NotificationBody` | sentence | `.`                            | Scripts using this key stop working at once. |
-| Toast                    | `Toast`                                                    | sentence | none                           | Raycast revoked                              |
-| Loading line             | `Loading`                                                  | sentence | `…`                            | Loading members…                             |
-| Prompt placeholder       | `PromptPlaceholder`                                        | sentence | `…`                            | Search members…                              |
-| Example placeholder      | `ExamplePlaceholder`                                       | as typed | none                           | ada@example.com                              |
-| Screen-reader label      | `AriaLabel`                                                | sentence | none                           | Copy key ID                                  |
-| Email subject            | `EmailSubject`                                             | sentence | none                           | Ada Lovelace invited you to Northwind Studio |
+| Type                    | Key suffix                                                 | Case     | Ending                         | Example                                      |
+| ----------------------- | ---------------------------------------------------------- | -------- | ------------------------------ | -------------------------------------------- |
+| Page title              | `PageTitle`                                                | Title    | none, `?` when it asks         | Business Details                             |
+| Dialog, alert title     | `DialogTitle`, `AlertTitle`                                | Title    | none, `?` when it asks         | Revoke Raycast?                              |
+| Section heading         | `Heading`                                                  | Title    | none, `?` when it asks         | Language and Region                          |
+| Empty-state title       | `EmptyTitle`                                               | Title    | none, `?` when it asks         | No API Keys Yet                              |
+| Notification title      | `NotificationTitle`                                        | Title    | none, `?` when it asks         | Invitation Accepted                          |
+| Button                  | `Button`                                                   | Title    | none, `…` when it opens a step | Create API Key…                              |
+| Loading button          | `LoadingButton`                                            | Title    | `…`                            | Sending Invites…                             |
+| Link acting as a button | `Link`                                                     | Title    | none                           | Back to Northwind Studio                     |
+| Menu title              | `MenuTitle`                                                | Title    | none                           | Sort By                                      |
+| Menu item               | `MenuItem`                                                 | Title    | none, `…` when it opens a step | Change Role…                                 |
+| Tab, segment            | `Tab`, `Segment`                                           | Title    | none                           | Pending Invitations                          |
+| Nav group, nav item     | `NavGroup`, `NavItem`                                      | Title    | none                           | Plan and Billing                             |
+| Column heading          | `Column`                                                   | Title    | none                           | Last Used                                    |
+| Form field label        | `Label`                                                    | Title    | none                           | Email Addresses                              |
+| Settings row label      | `RowLabel`                                                 | Title    | none                           | First Day of the Week                        |
+| Tooltip                 | `Tooltip`                                                  | Title    | none                           | Copy Key ID                                  |
+| Status                  | `Status`                                                   | Title    | none                           | Past Due                                     |
+| Checkbox, switch label  | `CheckboxLabel`, `SwitchLabel`                             | sentence | none                           | Remember this device                         |
+| Metadata                | `Metadata`                                                 | sentence | none                           | Invited by Leonard Hettinger                 |
+| Description             | `Description`                                              | sentence | `.`, or `?` when it asks       | New to Orbit?                                |
+| Hint, error             | `Hint`, `Error`                                            | sentence | `.`                            | Separate addresses with commas.              |
+| Body                    | `AlertBody`, `DialogBody`, `EmptyBody`, `NotificationBody` | sentence | `.`                            | Scripts using this key stop working at once. |
+| Toast                   | `Toast`                                                    | sentence | none                           | Raycast revoked                              |
+| Loading line            | `Loading`                                                  | sentence | `…`                            | Loading members…                             |
+| Prompt placeholder      | `PromptPlaceholder`                                        | sentence | `…`                            | Search members…                              |
+| Example placeholder     | `ExamplePlaceholder`                                       | as typed | none                           | ada@example.com                              |
+| Screen-reader label     | `AriaLabel`                                                | sentence | none                           | Copy key ID                                  |
+| Email subject           | `EmailSubject`                                             | sentence | none                           | Ada Lovelace invited you to Northwind Studio |
 
 - A banner's title is an `AlertTitle`, and its body an `AlertBody`.
 - An email's heading is a `Heading`, its paragraphs are a `NotificationBody`, its button is a `Button`, and its plain link is a `Link`.
@@ -74,7 +75,8 @@ Capitalize the first word of each sentence, proper nouns, and proper adjectives,
 
 The ending follows the element type, not the grammar.
 
-- Descriptions, hints, errors, and bodies end with a period. A period that ends a quotation goes inside the closing quote. (`Solstice.PeriodEnding`)
+- Hints, errors, and bodies end with a period. A period that ends a quotation goes inside the closing quote. (`Solstice.PeriodEnding`)
+- Descriptions end with a period, or with a question mark when they ask: "New to Orbit?" (`Solstice.DescriptionEnding`) Whether a description asks is the writer's call. _(unchecked)_
 - Titles end with nothing, or with a question mark when they ask: "Revoke Raycast?" (`Solstice.TitleEnding`) Whether a title asks is the writer's call. _(unchecked)_
 - Buttons and menu items end with nothing, or with an ellipsis when they open a step that needs more input before the action completes: "Change Role…" (`Solstice.ButtonEnding`)
 - Loading buttons, loading lines, and prompt placeholders end with an ellipsis. (`Solstice.EllipsisEnding`)

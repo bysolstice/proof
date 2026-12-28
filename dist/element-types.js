@@ -36,7 +36,7 @@ export const elementTypes = [
     new ElementType('CheckboxLabel', 'sentence', 'none'),
     new ElementType('SwitchLabel', 'sentence', 'none'),
     new ElementType('Metadata', 'sentence', 'none'),
-    new ElementType('Description', 'sentence', 'period'),
+    new ElementType('Description', 'sentence', 'periodOrQuestion'),
     new ElementType('Hint', 'sentence', 'period'),
     new ElementType('Error', 'sentence', 'period'),
     new ElementType('AlertBody', 'sentence', 'period'),

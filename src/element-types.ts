@@ -1,6 +1,6 @@
 export type Case = 'title' | 'sentence' | 'asTyped';
 
-export type Ending = 'none' | 'noneOrQuestion' | 'noneOrEllipsis' | 'ellipsis' | 'period';
+export type Ending = 'none' | 'noneOrQuestion' | 'noneOrEllipsis' | 'ellipsis' | 'period' | 'periodOrQuestion';
 
 export class ElementType {
     readonly name: string;
@@ -45,7 +45,7 @@ export const elementTypes: readonly ElementType[] = [
     new ElementType('CheckboxLabel', 'sentence', 'none'),
     new ElementType('SwitchLabel', 'sentence', 'none'),
     new ElementType('Metadata', 'sentence', 'none'),
-    new ElementType('Description', 'sentence', 'period'),
+    new ElementType('Description', 'sentence', 'periodOrQuestion'),
     new ElementType('Hint', 'sentence', 'period'),
     new ElementType('Error', 'sentence', 'period'),
     new ElementType('AlertBody', 'sentence', 'period'),

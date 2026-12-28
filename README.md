@@ -30,7 +30,7 @@ BasedOnStyles = Solstice
 
 The package ships the `Solstice` vocabulary, which holds the acronyms every app shares. Put the app's own names, terms, and acronyms in a [vocabulary](https://docs.vale.sh/keys/vocabularies) of its own, such as `.vale/config/vocabularies/App/accept.txt`, and add `Vocab = App` to the `.vale.ini`. Vale applies both, so the case, spelling, and acronym checks accept every term in either. Write an acronym in capitals, with `s?` when its plural appears: `SAMLs?`.
 
-Ignore in Git what the command installs from the package, and keep the app's vocabulary:
+Ignore in Git what the command installs from the package but keep the app's vocabulary:
 
 ```gitignore
 .vale/.vale-config/
@@ -54,18 +54,27 @@ lang/en-US/keys.json:6:24: error Solstice.TitleCase: revokeKey.countLabel [count
 
 The command exits 1 when any alert is an error. Once every key in the app's catalogs ends in its element type, add `--require-types` to reject any key that doesn't. The same rule ships as a JSON Schema, `@bysolstice/proof/catalog.schema.json`, which an editor can map to the catalogs.
 
+The package's config also gives the app's Markdown and MDX the rules `COPY.md` sets for docs, so the `.vale.ini` needs no section for them. Keep `BasedOnStyles = Solstice` in the catalogs' section alone: on docs, it would turn on the interface rules too. Lint the docs with Vale itself, once the command or `vale sync` has synced the style:
+
+```sh
+pnpm exec vale sync
+pnpm exec vale README.md docs
+```
+
+Vale skips code spans, code blocks, and URLs, and it exits 1 when any alert is an error.
+
 ## Working on It
 
-The repository runs on Node 26 and pnpm 12, with Vite+ for formatting, linting, tests, and the build.
+The repository runs on Node 26 and pnpm 12, with Vite+ for formatting, linting, tests, and the build. It lints its own Markdown the way an app does, with its own words in `.vale/config/vocabularies/Proof`.
 
-| Command                 | What it does                                          |
-| ----------------------- | ----------------------------------------------------- |
-| `pnpm run check`        | Runs the static checks, then the tests: the gate      |
-| `pnpm run static:check` | Checks formatting, lint, and types                    |
-| `pnpm run check:fix`    | Fixes formatting and lint                             |
-| `pnpm run test`         | Runs the command's tests, then each Vale rule's cases |
-| `pnpm run generate`     | Writes the View and the schema from the element types |
-| `pnpm run build`        | Bundles the command into `dist/`                      |
+| Command                 | What it does                                                              |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `pnpm run check`        | Runs the static checks, then the tests: the gate                          |
+| `pnpm run static:check` | Checks formatting, lint, types, and the Markdown's prose                  |
+| `pnpm run check:fix`    | Fixes formatting and lint                                                 |
+| `pnpm run test`         | Runs the command's tests, then each Vale rule's cases                     |
+| `pnpm run generate`     | Writes the View, the schema, and the rules' scopes from the element types |
+| `pnpm run build`        | Bundles the command into `dist/`                                          |
 
 A release is a tag, such as `@bysolstice/proof@0.2.0`, on a commit of `main` whose tests passed and whose `package.json` has that version. The release workflow publishes the package to npm and creates the GitHub release.
 

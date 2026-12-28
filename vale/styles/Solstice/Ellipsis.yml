@@ -1,6 +1,5 @@
 # Source: Apple's HIG for menus
-# (https://developer.apple.com/design/human-interface-guidelines/menus): "The
-# ellipsis character (…)". Copy uses the character, never three periods.
+# (https://developer.apple.com/design/human-interface-guidelines/menus).
 extends: existence
 message: 'Use the ellipsis character (…), not three periods.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography

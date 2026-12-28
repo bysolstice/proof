@@ -8,7 +8,7 @@ import { lintText } from '@vale-cli/vale';
 import type { Alert as ValeAlert } from '@vale-cli/vale';
 import { relative } from 'node:path';
 
-export type Severity = ValeAlert['Severity'];
+type Severity = ValeAlert['Severity'];
 
 export type Alert = {
     path: string;
@@ -21,7 +21,7 @@ export type Alert = {
     message: string;
 };
 
-export type LintOptions = {
+type LintOptions = {
     requireTypes: boolean;
 };
 

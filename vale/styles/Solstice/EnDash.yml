@@ -1,6 +1,5 @@
 # Source: Apple Style Guide, "en dash"
-# (https://support.apple.com/guide/applestyleguide/e-apsg076a7313/web). An en
-# dash marks a range only, with no space on either side.
+# (https://support.apple.com/guide/applestyleguide/e-apsg076a7313/web).
 extends: existence
 message: "Close up the en dash in a range: '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography
@@ -10,15 +9,13 @@ nonword: true
 raw:
   - '\s–|–\s'
 tests:
-  - name: flags a spaced en dash
-    format: json
-    view: Solstice
+  - name: flags a spaced en dash in Markdown
+    format: md
     input: |
-      {"hoursHint": "Open 9 – 17."}
+      Node 24 – 26 works.
     contains: Solstice.EnDash
-  - name: takes a closed-up range
-    format: json
-    view: Solstice
+  - name: takes a closed-up range in Markdown
+    format: md
     input: |
-      {"hoursHint": "Open 9–17."}
+      Node 24–26 works.
     want: ''

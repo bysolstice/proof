@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). "Failed" names a status, such as
-# "Payment Failed," and appears nowhere else.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Use 'failed' only in a status. Say what happened and what to do."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#words

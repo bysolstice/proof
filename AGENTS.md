@@ -9,27 +9,28 @@
 - `pnpm run check` is the gate. Work is done when it passes.
 - `pnpm run check:fix` fixes lint and formatting. Format through it, never the formatter directly.
 - JavaScript is pnpm only: `pnpm`, `pnpm exec`, `pnpm run`, never npm or npx.
-- `pnpm run generate` writes `catalog.schema.json` and `vale/styles/config/views/Solstice.yml` from `src/element-types.ts`. After changing an element type, run it and commit the result, which CI checks is current. Never edit either file by hand.
+- `pnpm run generate` writes `catalog.schema.json`, `vale/styles/config/views/Solstice.yml`, and the `scope:` lists of the case and ending rules from `src/element-types.ts`. After changing an element type, run it and commit the result, which CI checks is current. Never edit what it writes by hand.
 
 ### Scripts
 
 - A script that only reads ends in `:check`, and one that writes ends in `:fix`: `static:check`, `check:fix`.
-- `check` runs `static:check`, which is lint, format, and types, and then `test`, which runs Vitest and then `vale test` over every rule. `check:fix` applies every lint and format fix.
+- `check` runs `static:check`, which is lint, format, types, and Vale over this repository's Markdown, and then `test`, which runs Vitest and then `vale test` over every rule. `check:fix` applies every lint and format fix.
 - CI and `.agents/setup` run a task through its script, never through the commands behind it.
 - Each CI job sets `timeout-minutes` to about three times its normal run, 5 minutes today, because without one a hung job runs for GitHub's six-hour default. A job that hits its cap gets a higher cap, never a longer timeout inside it.
 
 ## Rules
 
-- Every rule in `vale/styles/Solstice` has a failing and a passing case in its `tests:` block, and `COPY.md` cites it under the rule it checks. `tests/style.test.ts` fails when a rule is uncited or a cited check is missing.
+- Every rule in `vale/styles/Solstice` has a failing and a passing case in its `tests:` block, and one that the `[*.{md,mdx}]` section of `vale/.vale.ini` turns on has a Markdown pair as well. `COPY.md` cites each rule under the rule it checks. `tests/style.test.ts` fails when `COPY.md` leaves a rule out or cites a check that doesn't exist.
 - A rule copied from another package keeps its authors' copyright notice in its header, and `THIRD-PARTY-NOTICES.md` lists it.
 - A rule restates a source that isn't openly licensed, such as Purdue OWL, in its own words and cites the page.
 - A rule from another Vale package is copied into `Solstice` only when we change it or can't install it. A package we take unchanged, such as alex, is listed under `Packages` in `vale/.vale.ini` and its rules are turned on there one by one (ADR 0001).
 - alex is pinned by its release URL and SHA-256 digest in `vale/.vale.ini`, which Dependabot can't see. Update it by bumping both, from the digest `vale sync --plain-progress` prints for the new release.
 - An app adds its own words, acronyms included, to its own Vale vocabulary, which layers with `vale/styles/config/vocabularies/Solstice`. That shared list holds only what every product uses.
+- This repository lints every Markdown and MDX file it holds the way an app does: `.vale.ini` reads the package from `./vale`, and `.vale/config/vocabularies/Proof` holds the repository's own words. `IgnoredPaths` skips only what isn't the repository's own text: `node_modules`, the synced `.vale`, and the agents' `.amp`.
 
 ## Writing
 
-- The repository's own prose follows `COPY.md`: the Oxford comma, Purdue's comma rules, US spelling, and periods and commas inside the closing quote.
+- The repository's own prose follows `COPY.md`, its rules for docs included, and `static:check` lints it.
 
 ## Writing Code
 
@@ -42,7 +43,7 @@
 
 ### Writing a Test
 
-- Tests live in `tests/`. `cli.test.ts` runs the command end to end against Vale, `style.test.ts` checks the style against `src/` and `COPY.md`, and each rule's own cases are in its `tests:` block for `vale test`.
+- Tests live in `tests/`. `cli.test.ts` runs the command, and Vale on an app's Markdown, end to end, `style.test.ts` checks the style against `src/` and `COPY.md`, and each rule's own cases are in its `tests:` block for `vale test`.
 - A test body is structured with bare `// Given`, `// When`, and `// Then` markers and no other prose. Where one statement does two steps, combine their markers: `// When / Then`.
 - Terse beats thorough.
 

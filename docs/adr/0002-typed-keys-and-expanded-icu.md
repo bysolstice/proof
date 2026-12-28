@@ -52,20 +52,20 @@ The package ships a command that expands each plural and select branch into its 
 
 ## Pros and Cons of the Options
 
-### A group named for the type
+### A Group Named for the Type
 
-- Bad, because a dialog's strings split across sub-groups.
+- Bad, because the strings of one dialog split across sub-groups.
 
-### One file per type
+### One File per Type
 
 - Good, because a `.vale.ini` section glob selects it with no View logic.
 - Bad, because every feature splits across files.
 
-### Microcopy's I18n View as it ships
+### Microcopy's I18n View as It Ships
 
 - Bad, because it knows two types only, label and message, so it can't give a button Title Case and a checkbox sentence case.
 - Bad, because against Orbit's catalog it missed every `fields.*` and `states.*` key and treated "Delete your account?" as a label.
 
-### Ignore patterns over the braces
+### Ignore Patterns over the Braces
 
 - Bad, because they apply to markup formats only, and a flat pattern masked only the innermost braces when forced onto JSON.

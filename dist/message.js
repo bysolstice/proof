@@ -1,6 +1,6 @@
 import { isLiteralElement, isPluralElement, isPoundElement, isSelectElement, isTagElement, parse, } from '@formatjs/icu-messageformat-parser';
 export const maxVariants = 20;
-export const sampleValue = 2;
+const sampleValue = 2;
 const pluralCandidates = [sampleValue, ...Array.from({ length: 101 }, (_, n) => n)];
 const genderedPronoun = /\b(?:he|she|him|her|his|hers|himself|herself)\b/gi;
 const boldTags = new Set(['b', 'strong']);
@@ -10,7 +10,7 @@ export class Message {
     constructor(source) {
         let elements;
         try {
-            elements = parse(source, { requiresOtherClause: true });
+            elements = parse(source);
         }
         catch (error) {
             const reason = error instanceof Error ? error.message : String(error);

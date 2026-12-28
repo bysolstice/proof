@@ -10,7 +10,6 @@ export class Catalog {
         const errors = [];
         const entries = [];
         const keys = new Map();
-        let key = '';
         let arrays = 0;
         const reject = (path, line, character) => {
             errors.push({
@@ -35,7 +34,6 @@ export class Catalog {
                         column: character + 1,
                     });
                 }
-                key = property;
                 keys.set(pointer, { keys: path, line: line + 1, column: character + 1 });
             },
             onArrayBegin: (_offset, _length, line, character, pathSupplier) => {
@@ -52,7 +50,8 @@ export class Catalog {
                     return;
                 }
                 const path = pathSupplier();
-                if (typeof value === 'string' && path.length > 0) {
+                const key = path.at(-1);
+                if (typeof value === 'string' && typeof key === 'string') {
                     entries.push({ keys: path.map(String), key, value, line: line + 1, column: character + 2 });
                 }
                 else {

@@ -1,4 +1,4 @@
-# Source: Solstice decision (COPY.md). An acronym has no periods.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Write '%s' without periods."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#acronyms
@@ -8,15 +8,13 @@ nonword: true
 raw:
   - '\b(?:[A-Z]\.){2,}'
 tests:
-  - name: flags an acronym with periods
-    format: json
-    view: Solstice
+  - name: flags an acronym with periods in Markdown
+    format: md
     input: |
-      {"exportButton": "Export as P.D.F."}
+      Export the report as a P.D.F. file.
     contains: Solstice.AcronymPeriods
-  - name: takes a capital letter that ends a sentence
-    format: json
-    view: Solstice
+  - name: takes a capital letter that ends a sentence in Markdown
+    format: md
     input: |
-      {"planDescription": "Choose plan B. A new key works at once."}
+      Choose plan B. A new key works at once.
     want: ''

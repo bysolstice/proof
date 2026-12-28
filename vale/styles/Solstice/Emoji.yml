@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). Copy has no emoji: emphasis and status
-# come from components.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Remove the emoji '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography

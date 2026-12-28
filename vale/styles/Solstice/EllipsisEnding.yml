@@ -1,6 +1,5 @@
 # Source: Apple's HIG for menus
-# (https://developer.apple.com/design/human-interface-guidelines/menus) and
-# ADR 0003: a loading state and a prompt placeholder end with an ellipsis.
+# (https://developer.apple.com/design/human-interface-guidelines/menus) and ADR 0003.
 extends: existence
 message: 'End this with an ellipsis (…).'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings

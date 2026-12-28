@@ -1,6 +1,5 @@
 # Source: Apple Style Guide, "ampersand (&)"
-# (https://support.apple.com/guide/applestyleguide/a-apsg3acde405/web). Write
-# "and." A name that holds an ampersand reaches copy through a placeholder.
+# (https://support.apple.com/guide/applestyleguide/a-apsg3acde405/web).
 extends: existence
 message: "Write 'and' in place of '&'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography

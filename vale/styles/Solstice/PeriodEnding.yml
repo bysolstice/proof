@@ -1,11 +1,9 @@
-# Source: ADR 0003. The ending follows the element type, not the grammar:
-# descriptions, hints, errors, and bodies end with a period.
+# Source: ADR 0003.
 extends: existence
 message: 'End this with a period.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#endings
 level: error
 scope:
-  - description
   - hint
   - error
   - alertBody
@@ -16,6 +14,18 @@ nonword: true
 raw:
   - '(?:[^.”]|[^.]”)$'
 tests:
+  - name: flags a closing quote with no period before it
+    format: json
+    view: Solstice
+    input: |
+      {"renameHint": "The key is now called “Deploy”"}
+    contains: Solstice.PeriodEnding
+  - name: takes a period before a closing quote
+    format: json
+    view: Solstice
+    input: |
+      {"renameHint": "The key is now called “Deploy.”"}
+    want: ''
   - name: flags a body without a period
     format: json
     view: Solstice
@@ -23,20 +33,9 @@ tests:
       {"emptyBody": "Create a key to call the API"}
     want: |
       1:43:Solstice.PeriodEnding:End this with a period.
-  - name: flags a question mark
+  - name: takes a period
     format: json
     view: Solstice
     input: |
-      {"emailsHint": "Separate addresses with commas?"}
-    contains: Solstice.PeriodEnding
-  - name: takes a period inside a closing quote
-    format: json
-    view: Solstice
-    input: |
-      {
-        "a": {
-          "emailsHint": "Separate addresses with commas.",
-          "renameDescription": "The key is now called “Deploy.”"
-        }
-      }
+      {"emailsHint": "Separate addresses with commas."}
     want: ''

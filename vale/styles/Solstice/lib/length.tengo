@@ -1,8 +1,6 @@
-// The characters a person sees in a string, counted as Unicode code points.
 text := import("text")
 
 export {
-  // A match over the whole of s when it has more than max characters.
   over: func(s, max) {
     n := len(text.split(s, ""))
     if n > max {

@@ -1,4 +1,4 @@
-export type Position = {
+type Position = {
     line: number;
     column: number;
 };
@@ -9,7 +9,7 @@ export type CatalogEntry = KeyLocation & {
     key: string;
     value: string;
 };
-export type CatalogError = Position & {
+type CatalogError = Position & {
     message: string;
 };
 export declare class Catalog {
@@ -21,3 +21,4 @@ export declare class Catalog {
     static read(path: string): Promise<Catalog>;
     locate(pointer: string): KeyLocation;
 }
+export {};

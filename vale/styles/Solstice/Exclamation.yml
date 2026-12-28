@@ -1,6 +1,5 @@
 # Source: Apple's HIG, "writing"
-# (https://developer.apple.com/design/human-interface-guidelines/writing). Copy
-# has no exclamation marks.
+# (https://developer.apple.com/design/human-interface-guidelines/writing).
 extends: existence
 message: 'Remove the exclamation mark.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography

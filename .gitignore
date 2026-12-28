@@ -7,6 +7,13 @@ node_modules/
 .pnpm-store/
 *.tsbuildinfo
 
+# Vale, synced from ./vale
+.vale/.vale-config/
+.vale/Solstice/
+.vale/alex/
+.vale/config/views/Solstice.yml
+.vale/config/vocabularies/Solstice/
+
 # analysis and test caches
 coverage/
 .vitest/

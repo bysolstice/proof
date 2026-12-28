@@ -1,7 +1,5 @@
 # Source: Microsoft Writing Style Guide, "can, may"
-# (https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/c/can-may),
-# made strict: "can" means able to, "might" means possibly, and "may" isn't
-# used.
+# (https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/c/can-may).
 extends: existence
 message: "Use 'can' for able to, or 'might' for possibly, instead of '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#voice

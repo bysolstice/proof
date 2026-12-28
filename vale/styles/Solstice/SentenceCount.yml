@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). A hint or an error has at most two
-# sentences.
+# Source: Solstice decision (COPY.md).
 extends: script
 message: 'This has %s sentences. Keep a hint or an error to 2.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#length

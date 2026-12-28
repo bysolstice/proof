@@ -1,5 +1,5 @@
 import type { Alert as ValeAlert } from '@vale-cli/vale';
-export type Severity = ValeAlert['Severity'];
+type Severity = ValeAlert['Severity'];
 export type Alert = {
     path: string;
     line: number;
@@ -10,7 +10,8 @@ export type Alert = {
     severity: Severity;
     message: string;
 };
-export type LintOptions = {
+type LintOptions = {
     requireTypes: boolean;
 };
 export declare const lintCatalog: (path: string, options: LintOptions) => Promise<Alert[]>;
+export {};

@@ -1,48 +1,92 @@
-# Copied from errata-ai/Google, Google/OxfordComma.yml at a52f667
-# (https://github.com/errata-ai/Google/blob/a52f66760a243816c8004d3b57399d62100ebf18/Google/OxfordComma.yml).
-# Copyright (c) 2018 - 2019 Joseph Kato. MIT License; see THIRD-PARTY-NOTICES.md.
-# Source: Google developer documentation style guide, "commas"
-# (https://developers.google.com/style/commas).
-extends: existence
+# Source: Purdue OWL, "Extended Rules for Using Commas"
+# (https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html),
+# and Harper's OxfordComma
+# (https://github.com/Automattic/harper/blob/64ebbaf1de478d243df8074c4c8f7a6bf4b4a0a3/harper-core/src/linting/oxford_commas/oxford_comma.rs).
+extends: script
 message: "Use the Oxford comma in '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#commas
-scope: text
-level: warning
-nonword: true
-# List items may be several words long, not just one. Four guards keep the
-# false-positive rate down:
-#
-#   1. The comma can't be the one closing a fronted subordinate clause
-#      ('When your alarm rings, you turn it off and tumble out of bed.') or
-#      a fronted prepositional phrase ('In the dialog box, fill in the name
-#      and select a layout.') -- that comma separates clauses, not list
-#      items. Only the first comma of such a sentence is exempt, so 'When it
-#      rains, apples, pears or bananas get wet.' is still caught.
-#   2. The item can't open with a clause-introducer (', which ...',
-#      ', specifically ...') or a phrase that attaches an example or a
-#      purpose (', such as ...', ', in order to ...').
-#   3. The item can't open with a subject pronoun followed by a verb, which
-#      marks a compound predicate rather than a list ('..., you walk to the
-#      fridge and get a snack.'). A pronoun directly followed by 'and'/'or'
-#      is a real list item, so ', you and me.' still matches.
-#   4. Neither item may contain an auxiliary verb, which is another compound
-#      predicate signal (', it has some downsides and is officially
-#      discouraged.').
-#
-# The trailing anchor allows end-of-scope so list fragments ('Apples, pears
-# or bananas') are still caught.
-#
-# Guard 4 alone would also silence a list serving as the sentence's subject
-# ('Cats, dogs or birds have owners.'), since the predicate's auxiliary sits
-# inside the would-be second item. The second token handles that shape: a
-# sentence-initial list may end right before an auxiliary verb, provided the
-# opener is not an adverbial or subordinator and the final item is short --
-# a subordinate clause needs conjunction plus subject before its verb, so a
-# two-word cap keeps compound predicates ('restarts, retries or fails when
-# limits are reached') out.
-tokens:
-  - '(?<!^(?i:when|whenever|while|if|unless|until|although|though|because|since|after|before|once|whereas|whether|as|in|on|at|by|for|with|without|within|from|to|of|under|over|during|via|per|between|among|across|around|near|inside|outside|beyond|behind|above|below|despite|regardless|according|unlike|like|through|throughout|toward|towards|upon|against|amid|beside|besides|except|versus|onto|into|about|along)\b[^,]{0,80}),\s(?!(?:which|who|whom|whose|that|where|when|while|because|since|although|though|if|unless|so|but|and|or|however|therefore|thus|specifically|especially|namely|then|take|see|note|consider|make|use|either|neither|such as|for example|for instance|including|like|to|in order to)\b)(?!(?i:i|you|we|they|he|she|it)\s+(?!(?:and|or)\b))(?:(?!\b(?:is|are|was|were|has|have|had|be|been|being|will|would|can|could|should|may|might|must|do|does|did)\b)\w+ ){0,4}\w+ (?:and|or) (?:(?!\b(?:is|are|was|were|has|have|had|be|been|being|will|would|can|could|should|may|might|must|do|does|did)\b)\w+ ){0,4}\w+(?:[.?!]|$)'
-  - '^(?!(?i:(?:when|whenever|while|if|unless|until|although|though|because|since|after|before|once|whereas|whether|as|who|which|that|however|therefore|thus|meanwhile|also|then|now|here|there|today|tomorrow|yesterday|soon|later|often|sometimes|again|instead|otherwise|still|yet|overall|first|second|third|next|last|in|on|at|by|for|with|without|within|from|to|of|under|over|during|via|per|between|among|across|around|near|inside|outside|beyond|behind|above|below|despite|regardless|according|unlike|like|through|throughout|toward|towards|upon|against|amid|beside|besides|except|versus|onto|into|about|along|yes|no|ok|okay|well|right|true|indeed|note|see|say|consider|imagine|suppose|recall|remember|is|are|was|were|has|have|had|be|been|being|will|would|can|could|should|may|might|must|do|does|did)\b))(?!(?:\w+ ){0,2}\w+ly,)(?:(?!(?i:who|which|that)\b)\w+ ){0,3}(?!(?i:who|which|that)\b)\w+,\s(?!(?:which|who|whom|whose|that|where|when|while|because|since|although|though|if|unless|so|but|and|or|however|therefore|thus|specifically|especially|namely|then|take|see|note|consider|make|use|either|neither|before|after|until|once|during|despite|whatever|than|such as|for example|for instance|including|like|to|in order to)\b)(?!(?:of|by|for|with|to|from|in|on|at|through)\s+(?:which|whose|whom)\b)(?!(?i:i|you|we|they|he|she|it)\b)(?:(?!\b(?:is|are|was|were|has|have|had|be|been|being|will|would|can|could|should|may|might|must|do|does|did)\b)\w+ ){0,2}\w+ (?:and|or) (?:(?!\b(?:is|are|was|were|has|have|had|be|been|being|will|would|can|could|should|may|might|must|do|does|did)\b)\w+ )?(?!(?i:i|you|we|they|he|she|it)\b)\w+(?= (?:is|are|was|were|has|have|had|will|would|can|could|should|may|might|must|do|does|did)\b)'
+level: error
+scope: sentence
+setup: |
+  vale := import("vale")
+  nouns := {NN: "noun", NNS: "noun", NNP: "noun", NNPS: "noun", NFP: "code"}
+  verbs := {MD: true, VB: true, VBD: true, VBP: true, VBZ: true}
+  determiners := {DT: true, "PRP$": true}
+  conjunctions := {and: true, or: true, nor: true}
+  ending_at := func(tokens, i) {
+    if i < 0 {
+      return undefined
+    }
+    if nouns[tokens[i].tag] {
+      if i > 0 && determiners[tokens[i - 1].tag] {
+        return {kind: nouns[tokens[i].tag], determiner: true, start: i - 1}
+      }
+      return {kind: nouns[tokens[i].tag], determiner: false, start: i}
+    }
+    if tokens[i].tag == "VB" {
+      return {kind: "verb", determiner: false, start: i}
+    }
+    return undefined
+  }
+  starting_at := func(tokens, i) {
+    if i + 1 < len(tokens) && determiners[tokens[i].tag] && nouns[tokens[i + 1].tag] {
+      return {kind: nouns[tokens[i + 1].tag], determiner: true}
+    }
+    if i < len(tokens) && nouns[tokens[i].tag] {
+      return {kind: nouns[tokens[i].tag], determiner: false}
+    }
+    if i < len(tokens) && tokens[i].tag == "VB" {
+      return {kind: "verb", determiner: false}
+    }
+    return undefined
+  }
+script: |
+  matches := []
+  tokens := vale.tagged(scope)
+  first_comma := -1
+  last_oxford_comma := -1
+  for k, t in tokens {
+    if t.text != "," {
+      continue
+    }
+    if first_comma < 0 {
+      first_comma = k
+    }
+    if k + 1 < len(tokens) && conjunctions[tokens[k + 1].text] {
+      last_oxford_comma = k
+    }
+  }
+  for i, t in tokens {
+    if t.tag != "CC" || !conjunctions[t.text] {
+      continue
+    }
+    in_longer_series := last_oxford_comma > i
+    if in_longer_series {
+      continue
+    }
+    last := ending_at(tokens, i - 1)
+    next := starting_at(tokens, i + 1)
+    if is_undefined(last) || is_undefined(next) || next.kind != last.kind || next.determiner != last.determiner {
+      continue
+    }
+    comma := last.start - 1
+    if comma < 1 || tokens[comma].text != "," {
+      continue
+    }
+    first := ending_at(tokens, comma - 1)
+    if is_undefined(first) || first.kind != last.kind {
+      continue
+    }
+    after := i + (next.determiner ? 3 : 2)
+    closes_aside := after < len(tokens) && tokens[after].text == ","
+    subject_after_fronted_phrase := comma == first_comma && first.start > 0 && after < len(tokens) && verbs[tokens[after].tag]
+    if closes_aside || subject_after_fronted_phrase {
+      continue
+    }
+    begin := tokens[last.start].begin
+    end := tokens[i - 1].end
+    matches = append(matches, {begin: begin, end: t.end, fix: scope[begin:end] + "," + scope[end:t.end]})
+  }
 tests:
   - name: warns on a series without the Oxford comma
     format: json
@@ -50,9 +94,18 @@ tests:
     input: |
       {"keysHint": "Create, rotate or revoke keys."}
     contains: Solstice.OxfordComma
-  - name: takes the Oxford comma
-    format: json
-    view: Solstice
+  - name: flags a series without the Oxford comma in Markdown
+    format: md
     input: |
-      {"keysHint": "Create, rotate, or revoke keys."}
+      Lint the readme, the guides and the glossary.
+    contains: Solstice.OxfordComma
+  - name: takes the Oxford comma in Markdown
+    format: md
+    input: |
+      Lint the readme, the guides, and the glossary.
+    want: ''
+  - name: takes an aside, an appositive, a fronted phrase, and an item of a longer series in Markdown
+    format: md
+    input: |
+      Where an ADR and this file disagree, stop and say so. No doubt is left for a writer, person or agent, that a rule could settle. Read `markdown`, the description or comment that holds them. In strict mode, Date and RegExp fail. It parses strings, character-set and encoding selections, and comments.
     want: ''

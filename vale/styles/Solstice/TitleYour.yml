@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). "Your" goes in only when leaving it out
-# makes the meaning unclear: "Keys," not "Your Keys."
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Leave out 'Your' unless the title is unclear without it."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#voice

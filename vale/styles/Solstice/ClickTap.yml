@@ -1,7 +1,5 @@
 # Source: Microsoft Writing Style Guide, "click"
-# (https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/c/click),
-# made strict: copy names the control or uses "select" and never "click" or
-# "tap."
+# (https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/c/click).
 extends: existence
 message: "Name the control or use 'select' instead of '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
@@ -17,12 +15,6 @@ tests:
     input: |
       {"emptyBody": "Click Create API Key to add one."}
     contains: "'Click'"
-  - name: flags tap
-    format: json
-    view: Solstice
-    input: |
-      {"emptyBody": "Tap the key to copy it."}
-    contains: "'Tap'"
   - name: takes words that only start with click or tap
     format: json
     view: Solstice

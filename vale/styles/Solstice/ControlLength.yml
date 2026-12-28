@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). Buttons, loading buttons, menu items,
-# tabs, and nav items have at most 24 characters.
+# Source: Solstice decision (COPY.md).
 extends: script
 message: 'This has %s characters. Keep it to %s or fewer.'
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#length

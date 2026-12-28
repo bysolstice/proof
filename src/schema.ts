@@ -19,7 +19,7 @@ export const catalogSchema = {
     },
 } as const;
 
-export type UntypedKey = {
+type UntypedKey = {
     pointer: string;
     message: string;
 };
@@ -29,11 +29,9 @@ const validate = new Ajv2020({ allErrors: true }).compile(catalogSchema);
 export const untypedKeys = (catalog: unknown): UntypedKey[] =>
     validate(catalog)
         ? []
-        : (validate.errors ?? [])
-              .filter((error) => error.keyword === 'type')
-              .map((error) => ({
-                  pointer: error.instancePath,
-                  message: error.schemaPath.startsWith('#/patternProperties/')
-                      ? 'A key with an element-type suffix holds a string.'
-                      : 'This key has no element-type suffix. End it in the type of the string it holds.',
-              }));
+        : (validate.errors ?? []).map((error) => ({
+              pointer: error.instancePath,
+              message: error.schemaPath.startsWith('#/patternProperties/')
+                  ? 'A key with an element-type suffix holds a string.'
+                  : 'This key has no element-type suffix. End it in the type of the string it holds.',
+          }));

@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). Copy has no bold: emphasis comes from
-# components.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Remove the bold from '%s'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#punctuation-and-typography

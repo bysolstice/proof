@@ -1,5 +1,4 @@
-# Source: Solstice decision (COPY.md). An acronym never takes "’s": its plural
-# takes a bare s, and a possessive is rewritten so the acronym names a thing.
+# Source: Solstice decision (COPY.md).
 extends: existence
 message: "Remove the apostrophe from '%s'. Write a plural as 'APIs', and rewrite a possessive, as in 'the API rate limit'."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#acronyms
@@ -9,15 +8,19 @@ nonword: true
 raw:
   - '\b(?=(?:\d*[A-Z]){2})[A-Z\d]+[’'']s\b'
 tests:
-  - name: flags an acronym with a curly or a straight apostrophe and s
+  - name: flags an acronym with a curly apostrophe and s
     format: json
     view: Solstice
     input: |
-      {"a": {"limitHint": "The API’s rate limit resets hourly.", "idsHint": "Copy the ID's from the table."}}
+      {"limitHint": "The API’s rate limit resets hourly."}
     contains: "'API’s'"
-  - name: takes a bare plural, a rewritten possessive, and a word's own apostrophe
-    format: json
-    view: Solstice
+  - name: flags an acronym's possessive in Markdown
+    format: md
     input: |
-      {"limitHint": "The API rate limit covers all APIs and URLs, and Ada’s keys."}
+      The API's rate limit resets hourly.
+    contains: Solstice.AcronymApostrophe
+  - name: takes a bare plural, a rewritten possessive, and a word's own apostrophe in Markdown
+    format: md
+    input: |
+      The API rate limit covers all APIs and URLs, and Ada’s keys.
     want: ''

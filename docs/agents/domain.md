@@ -17,7 +17,7 @@ Read `CONTEXT.md`, then every ADR that touches the area of the work.
 
 - Name a concept by its term in `CONTEXT.md`, whether in an issue title, a proposal, a hypothesis, or a test name.
 - Never use a word the glossary lists under _Avoid_.
-- A concept missing from the glossary is either language the project does not use or a real gap. Drop the first and raise the second for `/domain-modeling`.
+- A concept missing from the glossary is either language the project doesn't use or a real gap. Drop the first and raise the second for `/domain-modeling`.
 
 ## ADR Conflicts
 

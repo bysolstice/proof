@@ -22,11 +22,15 @@ scope:
   - emailSubject
 setup: |
   vale := import("vale")
+  text := import("text")
   dates := ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-  keys := ["Enter", "Return", "Space", "Spacebar", "Esc", "Tab", "Backspace", "Up arrow", "Down arrow", "Left arrow", "Right arrow", "Shift", "Ctrl", "Control", "Cmd", "Command", "Option", "Alt", "Meta", "Click"]
+  keys := ["Enter", "Return", "Space", "Spacebar", "Esc", "Tab", "Backspace", "Up arrow", "Down arrow", "Left arrow", "Right arrow", "Shift", "Ctrl", "Control", "Cmd", "Command", "Option", "Alt", "Meta", "Page Up", "Page Down", "PgUp", "PgDn", "Click"]
 script: |
   matches := []
   for s in vale.sentences(scope) {
+    if !text.re_match(`\pL`, s.text) {
+      continue
+    }
     c := vale.cased(s.text, "$sentence", {exceptions: copy(vocab) + dates + keys, threshold: 1.0})
     if !c.ok {
       matches = append(matches, {begin: s.begin, end: s.end, args: [c.want], fix: c.want})
@@ -65,9 +69,18 @@ tests:
         "a": {
           "pickHint": "Press Space or Enter to pick, Esc to close, or Tab to move on.",
           "moveHint": "Use the Up arrow key to move up.",
-          "rangeHint": "Press ⇧ Click to select a range, or use Shift-click."
+          "rangeHint": "Press ⇧ Click to select a range, or use Shift-click.",
+          "scrollHint": "Press Page Down or PgDn to scroll, and Page Up or PgUp to go back.",
+          "pageUpMetadata": "PgUp",
+          "pageDownAriaLabel": "Page Down"
         }
       }
+    want: ''
+  - name: leaves a string with no letters alone
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"boundPromptPlaceholder": "…", "enterMetadata": "↵"}}
     want: ''
   - name: flags a lowercase first word
     format: json

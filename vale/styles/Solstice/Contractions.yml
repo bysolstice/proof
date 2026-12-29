@@ -23,7 +23,7 @@ swap:
   how is: how’s
   is not: isn’t
 
-  '(?<!\bas )it is(?!\s*(?:[.,;:!?)]|$))': it’s
+  '(?<!\bas |(?:^|[.!?:;] |\b(?:and|or) )\w+ing )it is(?!\s*(?:[.,;:!?)]|$))': it’s
   'it''s(?=\.)': it is
 
   should not: shouldn’t
@@ -70,8 +70,18 @@ tests:
     input: |
       Pick what kind of record it is, then save. Leave the text as it is and save. Say what it is
     want: ''
+  - name: takes it is where it ends the phrase before the verb in Markdown
+    format: md
+    input: |
+      Opening and closing it is announced. Save it first. Renaming it is safe.
+    want: ''
   - name: flags it is before its complement in Markdown
     format: md
     input: |
       Check that it is on.
+    contains: "Use 'it’s' instead of 'it is'."
+  - name: flags it is after a noun that ends in -ing in Markdown
+    format: md
+    input: |
+      Change the setting it is using.
     contains: "Use 'it’s' instead of 'it is'."

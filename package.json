@@ -12,7 +12,10 @@
     "files": [
         "dist",
         "vale",
+        "skills",
         "catalog.schema.json",
+        "formatjs-catalog.schema.json",
+        "COPY.md",
         "THIRD-PARTY-NOTICES.md"
     ],
     "type": "module",
@@ -21,6 +24,8 @@
     },
     "exports": {
         "./catalog.schema.json": "./catalog.schema.json",
+        "./formatjs-catalog.schema.json": "./formatjs-catalog.schema.json",
+        "./COPY.md": "./COPY.md",
         "./package.json": "./package.json"
     },
     "publishConfig": {
@@ -32,15 +37,17 @@
         "check": "pnpm run static:check && pnpm run test",
         "static:check": "vp check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tests/tsconfig.json && vale sync --if-needed && vale --glob='*.{md,mdx}' .",
         "check:fix": "vp check --fix",
-        "generate": "node scripts/generate.ts",
-        "test": "vp test run && vale test --coverage vale/styles",
+        "generate": "node scripts/generate.ts && pnpm run check:fix",
+        "test": "vp test run && vale sync --if-needed && vale test --coverage vale/styles",
         "prepare": "vp config --no-agent"
     },
     "dependencies": {
         "@formatjs/icu-messageformat-parser": "^3.5.23",
         "@vale-cli/vale": "3.33.2",
         "ajv": "^8.21.0",
-        "jsonc-parser": "^3.3.1"
+        "ajv-errors": "^3.0.0",
+        "jsonc-parser": "^3.3.1",
+        "mdast-util-to-markdown": "^2.2.6"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.3.0",

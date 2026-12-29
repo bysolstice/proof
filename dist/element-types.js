@@ -11,7 +11,8 @@ export class ElementType {
         return this.name.charAt(0).toLowerCase() + this.name.slice(1);
     }
 }
-export const keyPattern = (types) => `(?:${types.flatMap((type) => [`^${type.scope}`, type.name]).join('|')})$`;
+export const keyPattern = (types) => `(?:${types.flatMap((type) => [`(?:^|\\.)${type.scope}`, type.name]).join('|')})$`;
+export const patternType = new ElementType('Pattern', 'asTyped', 'any');
 export const elementTypes = [
     new ElementType('PageTitle', 'title', 'noneOrQuestion'),
     new ElementType('DialogTitle', 'title', 'noneOrQuestion'),
@@ -49,5 +50,8 @@ export const elementTypes = [
     new ElementType('ExamplePlaceholder', 'asTyped', 'none'),
     new ElementType('AriaLabel', 'sentence', 'none'),
     new ElementType('EmailSubject', 'sentence', 'none'),
+    new ElementType('Connector', 'lower', 'none'),
+    new ElementType('Keywords', 'asTyped', 'any'),
+    patternType,
 ];
 export const longerTypes = (type) => elementTypes.filter((other) => other !== type && other.name.endsWith(type.name));

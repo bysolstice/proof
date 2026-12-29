@@ -175,7 +175,12 @@ Commas follow the 15 rules in [Extended Rules for Using Commas](https://owl.purd
 
 ## Inclusive Language
 
-Use the inclusive language of alex's word lists. (`alex.Ablist`, `alex.Gendered`, `alex.LGBTQ`, `alex.Race`, `alex.Suicide`, and `alex.ProfanityLikely`, all warnings from the alex package, which `@bysolstice/proof` installs)
+Use the inclusive language of alex's word lists. (`Solstice.Ablist`, `alex.Gendered`, `alex.LGBTQ`, `alex.Race`, `alex.Suicide`, and `alex.ProfanityLikely`, all warnings from the alex package, which `@bysolstice/proof` installs)
+
+- "Disabled" for a control's state passes in any case, and the case checks still read its capitals. (`Solstice.Ablist`)
+- An app's own technical words, such as `host` for a server, pass through a rule of the app's that extends alex's, as `README.md` shows, and the case checks still read their capitals. (`alex.Gendered`, `alex.Race`)
+- The checks can't tell a control that's disabled from a person, so "disabled" for a person is the reviewer's. _(unchecked)_
+- "Invalid" still fails in an interface string. (`Solstice.Blame`)
 
 ## Names and Pronouns
 

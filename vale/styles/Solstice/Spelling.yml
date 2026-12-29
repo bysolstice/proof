@@ -4,6 +4,9 @@ extends: spelling
 message: "'%s' isn't a US English word. Check its spelling or add it to the app's vocabulary."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#spelling
 level: warning
+scope: ~keywords & ~examplePlaceholder
+filters:
+  - "'s$"
 tests:
   - name: flags a misspelling in Markdown
     format: md
@@ -15,3 +18,26 @@ tests:
     input: |
       Lint the docs before you commit.
     want: ''
+  - name: takes a possessive whose word has none in the dictionary, with either apostrophe, in Markdown
+    format: md
+    input: |
+      The dialog’s text field. The Date Select’s trigger. The viewport's height.
+    want: ''
+  - name: takes the possessive of a word in a description
+    format: json
+    view: Solstice
+    input: |
+      {"periodDescription": "The placeholder of the dialog’s text field."}
+    want: ''
+  - name: skips keywords and example placeholders
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"minuteKeywords": "m min mins", "weekKeywords": "w wk wks", "searchExamplePlaceholder": "tomorrow, fri, Dec 9"}}
+    want: ''
+  - name: flags a misspelling in other strings
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"minuteKeywords": "mins", "unitHint": "Type a number of mins."}}
+    contains: "'mins'"

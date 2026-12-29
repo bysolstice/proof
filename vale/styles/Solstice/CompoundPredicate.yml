@@ -94,7 +94,7 @@ script: |
     if joins_second_verb && !imperative && !lone_aside && !nested_clause && !series_follows(tokens, i + 3, verb) && !ends_series_item(items, verb) && !stranded(tokens, i - 1) && !closes_aside(tokens, open) {
       matches = append(matches, {begin: t.begin, end: t.end, fix: ""})
     }
-    if !joins_second_verb && !is_undefined(verb) && commas == 1 && subordinators[text.to_lower(tokens[start].text)] {
+    if !joins_second_verb && !is_undefined(verb) && commas == 1 && subordinators[text.to_lower(tokens[start].text)] && tokens[i + 1].tag != verb {
       verb = undefined
       commas = 0
       open = -1
@@ -144,4 +144,9 @@ tests:
     format: md
     input: |
       A name shows as entered, or their email when there's no name, and reaches copy through a placeholder. Put the terms in a vocabulary, such as `accept.txt`, and add `Vocab = App`. An issue uses a template, `General` unless another fits, and keeps its headings. The command expands each branch, fills sample values, runs Vale, and reports each alert. It's written in, and is the base library for, the app.
+    want: ''
+  - name: takes a series of three verbs that ends with the Oxford comma in Markdown
+    format: md
+    input: |
+      When the user presses `Escape`, moves the pointer or focus away, or clicks the trigger, the Tooltip closes. When a panel collapses, it’s removed from the tab order, has `aria-disabled`, and doesn’t show the grip of `withHandle`.
     want: ''

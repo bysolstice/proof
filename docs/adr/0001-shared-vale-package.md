@@ -41,6 +41,8 @@ Chosen options: "Vale, with our own rules in a package" and "an npm package." Th
 
 The package installs every rule an app runs, and apps list no other style. A rule from another Vale package is copied into `Solstice`, with its source cited in the rule file, only when we change it or can't install it, as with the rules from Microcopy, Microsoft, and Google. Rules we take unchanged come from their own package, installed through ours: the package's `.vale.ini` lists alex's release URL, pinned to its SHA-256 digest, under `Packages` and turns on the alex rules we use one by one, so `vale sync` installs alex beside `Solstice` and an app can still turn any of them off. A package's rules can't be turned on with `BasedOnStyles` there: the app's `BasedOnStyles = Solstice` replaces it.
 
+_Amended December 29, 2026, in S-5:_ A rule we change only by adding exceptions extends the package's rule instead of copying it, as `Solstice.Ablist` extends `alex.Ablist` to take "disabled," so it keeps every later fix of the parent. A vocabulary entry would exempt the word from every rule, the case checks included. An app that needs its own exception to an alex rule, such as "host" for a server, keeps one such rule in a style of its own and turns it on in place of alex's, the one style an app lists beside `Solstice`.
+
 ### Consequences
 
 - Good, because one change to a rule reaches every app, and Red Hat and GitLab maintain their own packages for the same reason.

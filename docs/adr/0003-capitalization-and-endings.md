@@ -48,6 +48,8 @@ Title Case follows Apple. Prepositions of four letters or fewer stay lowercase, 
 
 _Amended December 29, 2026, in S-4:_ No one reads two types as copy, so they take no case and no ending: Keywords, the words a person types and code matches, such as "ago" or "h hr hrs," and Pattern, a date-fns format string. They still take every rule that isn't a case or an ending. Whether a Keywords string is really never shown is the reviewer's call.
 
+_Amended December 29, 2026, in S-5:_ Keywords and ExamplePlaceholder strings skip the spelling check too, because they're written as a person types them, in abbreviations such as `mins` and `fri` that no dictionary lists. A Pattern's quoted text is still spelled because a person reads it.
+
 _Amended December 29, 2026, in S-4:_ Apple capitalizes the first and last word "regardless of the part of speech," so a short preposition that ends a title is capitalized: "Starts With." A short word in the middle of a longer hyphenated compound stays lowercase, as it would outside one: "Right-to-Left." "Vs" is a short preposition and stays lowercase.
 
 Tooltips break an explicit Apple rule. Apple writes them in sentence case because its tooltips explain, but ours only name the action of a control, and explanations go in hints. A tooltip therefore matches the button or menu item that does the same thing.

@@ -140,6 +140,81 @@ describe('proof', () => {
         });
     });
 
+    test('reports a description’s alert at its message when Vale places it on the blank line before', async () => {
+        // Given
+        await writeFile(
+            join(app, 'lang/en-US/dialog.json'),
+            `{
+    "dialog.closeTooltip": {
+        "defaultMessage": "Close",
+        "description": "The tooltip of the dialog’s close button."
+    },
+    "dialog.openTooltip": {
+        "defaultMessage": "Open",
+        "description": "It shoudn’t show while the dialog is open."
+    }
+}
+`,
+        );
+
+        // When / Then
+        expect(await proof(app, ['--format', 'formatjs', 'lang/en-US/dialog.json'])).toEqual({
+            code: 0,
+            output: "lang/en-US/dialog.json:8:25: warning Solstice.Spelling: dialog.openTooltip [description]: 'shoudn't' isn't a US English word. Check its spelling or add it to the app's vocabulary.\n",
+            errors: '',
+        });
+    });
+
+    test('takes “disabled” and an app’s own exceptions to alex without lifting their case, and flags “invalid”', async () => {
+        // Given
+        const vocabApp = join(app, 'inclusive');
+
+        await mkdir(join(vocabApp, 'styles/App'), { recursive: true });
+        await mkdir(join(vocabApp, 'lang'));
+        await writeFile(
+            join(vocabApp, '.vale.ini'),
+            `StylesPath = styles\nPackages = ${style}\n\n[*]\nalex.Gendered = NO\nalex.Race = NO\nApp.Gendered = YES\nApp.Race = YES\n\n[lang/*.json]\nView = Solstice\nBasedOnStyles = Solstice\n`,
+        );
+        await writeFile(
+            join(vocabApp, 'styles/App/Gendered.yml'),
+            'extends: alex.Gendered\nexceptions:\n  - (?i)hosts?\n',
+        );
+        await writeFile(join(vocabApp, 'styles/App/Race.yml'), 'extends: alex.Race\nexceptions:\n  - (?i)whitespace\n');
+        await writeFile(
+            join(vocabApp, 'lang/words.json'),
+            `{
+    "stateHint": "The field is disabled until the host trims whitespace.",
+    "stateMetadata": "Keep the Disabled state",
+    "hostMetadata": "Keep the Host field",
+    "stateConnector": "is Disabled",
+    "dateError": "This date is invalid."
+}
+`,
+        );
+        await writeFile(
+            join(vocabApp, 'HOSTS.md'),
+            '# Disabled Hosts\n\nThe host trims whitespace while a button is disabled.\n',
+        );
+        await sync({ cwd: vocabApp });
+
+        // When
+        const strings = await proof(vocabApp, ['lang/words.json']);
+        const docs = await lint('HOSTS.md', { cwd: vocabApp });
+
+        // Then
+        expect(strings.output).toBe(
+            [
+                "lang/words.json:3:23: error Solstice.SentenceCase: stateMetadata: Write this in sentence case: 'Keep the disabled state'.",
+                "lang/words.json:4:22: error Solstice.SentenceCase: hostMetadata: Write this in sentence case: 'Keep the host field'.",
+                "lang/words.json:5:24: error Solstice.LowerCase: stateConnector: Write this in lowercase: 'is disabled'.",
+                "lang/words.json:6:19: warning Solstice.Ablist: dateError: 'invalid' may be insensitive, use 'turned off', 'has a disability', 'person with a disability', or 'people with disabilities' instead.",
+                "lang/words.json:6:19: error Solstice.Blame: dateError: Remove 'invalid': it blames the person. Say what isn't valid and how to fix it.",
+                '',
+            ].join('\n'),
+        );
+        expect(docs).toEqual({});
+    });
+
     test('lints only the quoted text of a date pattern, and no case or ending on keywords', async () => {
         // Given
         await writeFile(

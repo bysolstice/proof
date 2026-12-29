@@ -30,6 +30,24 @@ BasedOnStyles = Solstice
 
 The package ships the `Solstice` vocabulary, which holds the longer acronyms and the key names every app shares. An acronym with two capitals needs no entry, and a doc can spell an acronym out instead, as `COPY.md` says. Put the app's own names, terms, and acronyms in a [vocabulary](https://docs.vale.sh/keys/vocabularies) of its own, such as `.vale/config/vocabularies/App/accept.txt`, and add `Vocab = App` to the `.vale.ini`. Vale applies both, so the case, spelling, and acronym checks accept every term in either. Write an acronym in capitals, with `s?` when its plural appears: `SAMLs?`.
 
+A vocabulary entry exempts its word from every check, the case checks included. To pass a word alex flags in its technical sense, such as `host` for a server or `whitespace`, without that, give the app a rule that [extends](https://docs.vale.sh/topics/styles#extending-another-rule) alex's and lists the word under `exceptions`, as `Solstice.Ablist` does for `disabled`. Keep it in a style of the app's own, such as `.vale/App/Gendered.yml`:
+
+```yaml
+extends: alex.Gendered
+exceptions:
+    - (?i)hosts?
+```
+
+Then turn alex's rule off and the app's on in the `.vale.ini`:
+
+```ini
+[*]
+alex.Gendered = NO
+App.Gendered = YES
+```
+
+The sentence-case and lowercase checks still read the word's capitals, so `the Host field` in a hint still fails. Keep `.vale/App/` in Git with the vocabulary.
+
 Ignore in Git what the command installs from the package but keep the app's vocabulary:
 
 ```gitignore

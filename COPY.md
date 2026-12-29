@@ -54,7 +54,7 @@ Each rule ends with the check that enforces it, such as `Solstice.TitleCase`. A 
 
 - A short fact under an item's or a page's name, such as who sent an invitation or when a key was last used, is `Metadata`, not a `Description`: "Invited by {person}." A description says what the item or the page is for, in a sentence. _(unchecked)_
 - A connector joins or continues the element beside it, such as the words between two filters: "or," "is any of," "through Design." _(unchecked)_
-- Keywords are words a person types but never sees, such as the words a date field parses ("ago," "last"), unit abbreviations, and search keywords. Each language lists its own, so they're translated, but no case or ending applies. Whether a string is really never shown is the reviewer's call. _(unchecked)_
+- Keywords are words a person types but never sees, such as the words a date field parses ("ago," "last"), unit abbreviations, and search keywords. Each language lists its own, so they're translated, but no case, ending, or spelling applies. Whether a string is really never shown is the reviewer's call. _(unchecked)_
 - A date pattern is a date-fns format string, such as `LLLL yyyy` or `'Week of' PP`. `proof` lints only its quoted text, "Week of," because the rest is format tokens.
 - A banner's title is an `AlertTitle`, and its body an `AlertBody`.
 - An email's heading is a `Heading`, its paragraphs are a `NotificationBody`, its button is a `Button`, and its plain link is a `Link`.
@@ -79,7 +79,9 @@ Capitalize the first word of each sentence, proper nouns, and proper adjectives,
 - A domain term, such as owner, workspace, or invitation, is lowercase inside a sentence. Only real names keep their capitals. _(unchecked)_
 - A checkbox or switch label is sentence case even when it's a full sentence: "I agree to the Terms of Service."
 - Months, weekdays, and their short forms keep their capitals: "Use a format like Dec 9." (`Solstice.SentenceCase`)
-- Key names keep their capitals, as Microsoft writes them: "Press Space or Enter," "Esc," "the Up arrow key." (`Solstice.SentenceCase`)
+- Key names keep their capitals, as Microsoft writes them: "Press Space or Enter," "Esc," "the Up arrow key," "Page Down," "PgDn." (`Solstice.SentenceCase`)
+- A string with no letters, such as "…" or "↵," has no case. (`Solstice.SentenceCase`)
+- A typed example inside a sentence reaches it through a placeholder filled from an `ExamplePlaceholder` key, which is linted as typed text: "Try naming a field and a value, such as “{example}.”" _(unchecked)_
 
 ## Lowercase
 
@@ -131,7 +133,7 @@ Commas follow the 15 rules in [Extended Rules for Using Commas](https://owl.purd
 - Put a comma between a quotation and the words that introduce or interrupt it. _(unchecked)_
 - Put a comma wherever the sentence would be misread without one: "To the owner, members look alike." _(unchecked)_
 - Put no comma between a subject and its verb. _(unchecked)_
-- Put no comma between the two verbs that share one subject: "The command expands each branch and runs Vale." Two instructions are two clauses, each with its own unstated "you," so they take the comma: "Pass `open`, and clear the selection." A comma that closes an aside or a clause inside the first verb's phrase stays too, so the second verb isn't read as part of it: "The list stays empty until it loads, and shows a spinner." (`Solstice.CompoundPredicate`)
+- Put no comma between the two verbs that share one subject: "The command expands each branch and runs Vale." Two instructions are two clauses, each with its own unstated "you," so they take the comma: "Pass `open`, and clear the selection." A comma that closes an aside or a clause inside the first verb's phrase stays too, so the second verb isn't read as part of it: "The list stays empty until it loads, and shows a spinner." A series of three verbs takes the Oxford comma: "When the user presses Escape, moves the pointer away, or clicks the trigger, the tooltip closes." (`Solstice.CompoundPredicate`)
 - Put no comma between the two parts of a compound subject or object. _(unchecked)_
 - Put no comma before a dependent clause that ends the sentence: "Try again because the server is busy." A clause that starts with "although," "though," "whereas," or "while" sets up a contrast and takes the comma: "The key works, although it expires soon." (`Solstice.TrailingClause`, a warning) The check reads clauses that start with "after," "because," "before," "if," "once," "since," "unless," "until," or "when," so one that starts with another word, such as "where" or "so that," is the reviewer's. _(unchecked)_
 
@@ -161,17 +163,24 @@ Commas follow the 15 rules in [Extended Rules for Using Commas](https://owl.purd
 - Write "your" only when leaving it out makes the meaning unclear: "Delete Your Account?" but "Keys," not `Your Keys`. (`Solstice.TitleYour`, a warning on a title that starts with it)
 - Never write `my`, except in consent in the person's own voice: "I agree to the Terms of Service." (`Solstice.My`, a warning)
 - "We" means the product, and only when it caused a problem or acts for the person: "We couldn’t save your changes." _(unchecked)_
-- Always use contractions. (`Solstice.Contractions`)
+- Always use contractions. `It is` stays after a gerund that opens the subject: "Opening and closing it is announced." (`Solstice.Contractions`)
 - "Can" means able to and "might" means possibly. Never write `may`. (`Solstice.May`)
 
 ## Spelling
 
 - Use US spelling, by Merriam-Webster. (`Solstice.Spelling`, a warning that checks Vale's US dictionary, and `Solstice.USSpelling`, which rejects British spellings)
+- A possessive passes the spelling check whatever its word, with either apostrophe: "the dialog’s title." (`Solstice.Spelling`) The check skips its word, so the reviewer reads it. _(unchecked)_
+- Keywords and example placeholders are written as typed, so the spelling check skips them: `m min mins`. (`Solstice.Spelling`)
 - An app's names and terms go in its Vale vocabulary.
 
 ## Inclusive Language
 
-Use the inclusive language of alex's word lists. (`alex.Ablist`, `alex.Gendered`, `alex.LGBTQ`, `alex.Race`, `alex.Suicide`, and `alex.ProfanityLikely`, all warnings from the alex package, which `@bysolstice/proof` installs)
+Use the inclusive language of alex's word lists. (`Solstice.Ablist`, `alex.Gendered`, `alex.LGBTQ`, `alex.Race`, `alex.Suicide`, and `alex.ProfanityLikely`, all warnings from the alex package, which `@bysolstice/proof` installs)
+
+- "Disabled" for a control's state passes in any case, and the case checks still read its capitals. (`Solstice.Ablist`)
+- An app's own technical words, such as `host` for a server, pass through a rule of the app's that extends alex's, as `README.md` shows, and the case checks still read their capitals. (`alex.Gendered`, `alex.Race`)
+- The checks can't tell a control that's disabled from a person, so "disabled" for a person is the reviewer's. _(unchecked)_
+- "Invalid" still fails in an interface string. (`Solstice.Blame`)
 
 ## Names and Pronouns
 

@@ -1,0 +1,25 @@
+# Extends alex.Ablist from the alex package that vale/.vale.ini installs,
+# which `vale sync` puts beside this style; only the exception is ours.
+extends: alex.Ablist
+exceptions:
+  - (?i)disabled
+tests:
+  - name: flags ableist language in Markdown
+    format: md
+    input: |
+      That plan is crazy.
+    contains: Solstice.Ablist
+  - name: takes disabled in any case in Markdown
+    format: md
+    input: |
+      ## Disabled Controls
+
+      A button is disabled while it loads.
+    want: ''
+  - name: flags invalid and takes disabled in a string
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"stateHint": "The button is disabled.", "dateError": "This date is invalid."}}
+    want: |
+      1:75:Solstice.Ablist:'invalid' may be insensitive, use 'turned off', 'has a disability', 'person with a disability', or 'people with disabilities' instead.

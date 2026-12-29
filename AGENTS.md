@@ -24,6 +24,7 @@
 - A rule copied from another package keeps its authors' copyright notice in its header, and `THIRD-PARTY-NOTICES.md` lists it.
 - A rule restates a source that isn't openly licensed, such as Purdue OWL, in its own words and cites the page.
 - A rule from another Vale package is copied into `Solstice` only when we change it or can't install it. A package we take unchanged, such as alex, is listed under `Packages` in `vale/.vale.ini` and its rules are turned on there one by one (ADR 0001).
+- A rule from another package that we change only by adding exceptions is extended in `Solstice` with `extends:` instead of copied, as `Solstice.Ablist` extends `alex.Ablist`. A rule we change in any other way is still copied (ADR 0001).
 - alex is pinned by its release URL and SHA-256 digest in `vale/.vale.ini`, which Dependabot can't see. Update it by bumping both, from the digest `vale sync --plain-progress` prints for the new release.
 - An app adds its own words, acronyms included, to its own Vale vocabulary, which layers with `vale/styles/config/vocabularies/Solstice`. That shared list holds only what every product uses.
 - This repository lints every Markdown and MDX file it holds the way an app does: `.vale.ini` reads the package from `./vale`, and `.vale/config/vocabularies/Proof` holds the repository's own words. `IgnoredPaths` skips only what isn't the repository's own text: `node_modules`, the synced `.vale`, and the agents' `.amp`.

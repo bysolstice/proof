@@ -140,6 +140,31 @@ describe('proof', () => {
         });
     });
 
+    test('reports a description’s alert at its message when Vale places it on the blank line before', async () => {
+        // Given
+        await writeFile(
+            join(app, 'lang/en-US/dialog.json'),
+            `{
+    "dialog.closeTooltip": {
+        "defaultMessage": "Close",
+        "description": "The tooltip of the dialog’s close button."
+    },
+    "dialog.openTooltip": {
+        "defaultMessage": "Open",
+        "description": "It shoudn’t show while the dialog is open."
+    }
+}
+`,
+        );
+
+        // When / Then
+        expect(await proof(app, ['--format', 'formatjs', 'lang/en-US/dialog.json'])).toEqual({
+            code: 0,
+            output: "lang/en-US/dialog.json:8:25: warning Solstice.Spelling: dialog.openTooltip [description]: 'shoudn't' isn't a US English word. Check its spelling or add it to the app's vocabulary.\n",
+            errors: '',
+        });
+    });
+
     test('lints only the quoted text of a date pattern, and no case or ending on keywords', async () => {
         // Given
         await writeFile(

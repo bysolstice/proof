@@ -35,32 +35,51 @@ type Line = {
     branches: string[];
 };
 
+type DocumentLine = {
+    text: string;
+    owner?: Line;
+};
+
 type ValeDocument = {
-    build: (lines: Line[]) => string;
+    build: (lines: Line[]) => DocumentLine[];
     ext: string;
     pathSuffix: string;
-    indexOf: (line: number) => number;
 };
 
 const jsonDocument: ValeDocument = {
-    build: (lines) => `[\n${lines.map(({ entry, text }) => JSON.stringify({ [entry.key]: text })).join(',\n')}\n]\n`,
+    build: (lines) => [
+        { text: '[' },
+        ...lines.map((line, index) => ({
+            text: `${JSON.stringify({ [line.entry.key]: line.text })}${index < lines.length - 1 ? ',' : ''}`,
+            owner: line,
+        })),
+        { text: ']' },
+    ],
     ext: '.json',
     pathSuffix: '',
-    indexOf: (line) => line - 2,
 };
 
 const markdownDocument: ValeDocument = {
     build: (lines) =>
-        toMarkdown({
-            type: 'root',
-            children: lines.map(({ text }) => ({
-                type: 'paragraph',
-                children: [{ type: 'text', value: text.replaceAll(/\s+/gu, ' ').trim() }],
-            })),
+        lines.flatMap((line, index) => {
+            const paragraph = toMarkdown({
+                type: 'root',
+                children: [
+                    {
+                        type: 'paragraph',
+                        children: [{ type: 'text', value: line.text.replaceAll(/\s+/gu, ' ').trim() }],
+                    },
+                ],
+            });
+            const rows = paragraph
+                .trimEnd()
+                .split('\n')
+                .map((text) => ({ text, owner: line }));
+
+            return index === 0 ? rows : [{ text: '', owner: line }, ...rows];
         }),
     ext: '.md',
     pathSuffix: '.md',
-    indexOf: (line) => (line - 1) / 2,
 };
 
 const descriptionBranch = 'description';
@@ -76,10 +95,14 @@ const lintLines = async (path: string, lines: Line[], document: ValeDocument): P
     }
 
     const virtualPath = `${relative(process.cwd(), path)}${document.pathSuffix}`;
-    const valeAlerts = await lintText(document.build(lines), { ext: document.ext, args: [`--path=${virtualPath}`] });
+    const rows = document.build(lines);
+    const valeAlerts = await lintText(`${rows.map(({ text }) => text).join('\n')}\n`, {
+        ext: document.ext,
+        args: [`--path=${virtualPath}`],
+    });
 
     return valeAlerts.map((valeAlert) => {
-        const line = lines[document.indexOf(valeAlert.Line)];
+        const line = rows[valeAlert.Line - 1]?.owner;
 
         if (!line) {
             throw new Error(`Vale reported line ${valeAlert.Line} of ${path}, which holds no string.`);

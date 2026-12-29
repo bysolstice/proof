@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://unpkg.com/@bysolstice/proof/formatjs-catalog.schema.json",
+    "title": "Solstice FormatJS catalog",
+    "description": "A FormatJS source catalog whose every message ID ends in its element type, as COPY.md lists them.",
+    "type": "object",
+    "patternProperties": {
+        "(?:(?:^|\\.)pageTitle|PageTitle|(?:^|\\.)dialogTitle|DialogTitle|(?:^|\\.)alertTitle|AlertTitle|(?:^|\\.)heading|Heading|(?:^|\\.)emptyTitle|EmptyTitle|(?:^|\\.)notificationTitle|NotificationTitle|(?:^|\\.)button|Button|(?:^|\\.)loadingButton|LoadingButton|(?:^|\\.)link|Link|(?:^|\\.)menuTitle|MenuTitle|(?:^|\\.)menuItem|MenuItem|(?:^|\\.)tab|Tab|(?:^|\\.)segment|Segment|(?:^|\\.)navGroup|NavGroup|(?:^|\\.)navItem|NavItem|(?:^|\\.)column|Column|(?:^|\\.)label|Label|(?:^|\\.)rowLabel|RowLabel|(?:^|\\.)tooltip|Tooltip|(?:^|\\.)status|Status|(?:^|\\.)checkboxLabel|CheckboxLabel|(?:^|\\.)switchLabel|SwitchLabel|(?:^|\\.)metadata|Metadata|(?:^|\\.)description|Description|(?:^|\\.)hint|Hint|(?:^|\\.)error|Error|(?:^|\\.)alertBody|AlertBody|(?:^|\\.)dialogBody|DialogBody|(?:^|\\.)emptyBody|EmptyBody|(?:^|\\.)notificationBody|NotificationBody|(?:^|\\.)toast|Toast|(?:^|\\.)loading|Loading|(?:^|\\.)promptPlaceholder|PromptPlaceholder|(?:^|\\.)examplePlaceholder|ExamplePlaceholder|(?:^|\\.)ariaLabel|AriaLabel|(?:^|\\.)emailSubject|EmailSubject|(?:^|\\.)connector|Connector|(?:^|\\.)keywords|Keywords|(?:^|\\.)pattern|Pattern)$": {
+            "$ref": "#/$defs/message"
+        }
+    },
+    "additionalProperties": {
+        "not": {},
+        "errorMessage": "This key has no element-type suffix. End it in the type of the string it holds."
+    },
+    "$defs": {
+        "message": {
+            "type": "object",
+            "properties": {
+                "defaultMessage": {
+                    "type": "string",
+                    "errorMessage": "A message's defaultMessage is a string."
+                },
+                "description": {
+                    "type": ["string", "object"],
+                    "errorMessage": "A message's description is a string or an object."
+                }
+            },
+            "required": ["defaultMessage"],
+            "errorMessage": {
+                "type": "A FormatJS catalog holds a message object, with a defaultMessage, under each ID.",
+                "required": "This message has no defaultMessage."
+            }
+        }
+    }
+}

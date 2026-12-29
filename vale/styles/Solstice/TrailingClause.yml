@@ -1,0 +1,143 @@
+# Source: Purdue OWL, "Extended Rules for Using Commas"
+# (https://owl.purdue.edu/owl/general_writing/punctuation/commas/extended_rules_for_commas.html).
+extends: script
+message: "Remove the comma before '%s': a clause that ends a sentence takes none."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#commas
+level: warning
+scope: sentence
+setup: |
+  text := import("text")
+  vale := import("vale")
+  finite := {VB: true, VBZ: true, VBD: true, VBP: true, MD: true}
+  subordinators := {after: true, because: true, before: true, "if": true, once: true, since: true, unless: true, until: true, when: true}
+  breaks := {",": true, ";": true, ":": true}
+  restarts := {";": true, ":": true}
+  times := {when: true, since: true}
+  time_nouns := {monday: true, tuesday: true, wednesday: true, thursday: true, friday: true, saturday: true, sunday: true, january: true, february: true, march: true, april: true, may: true, june: true, july: true, august: true, september: true, october: true, november: true, december: true, today: true, tonight: true, tomorrow: true, yesterday: true, morning: true, afternoon: true, evening: true, night: true, noon: true, midnight: true, weekend: true, day: true, week: true, month: true, quarter: true, year: true, hour: true, minute: true, time: true}
+  wrapped := func(scope, before, after) {
+    return before.end < after.begin && text.contains(scope[before.end:after.begin], "\n")
+  }
+  names_time := func(t) {
+    return t.tag == "CD" || time_nouns[text.to_lower(t.text)] || time_nouns[text.trim_suffix(text.to_lower(t.text), "s")]
+  }
+  has_verb := func(tokens, from, to) {
+    for k := from; k < to; k++ {
+      if finite[tokens[k].tag] {
+        return true
+      }
+    }
+    return false
+  }
+  clause_end := func(tokens, from) {
+    depth := 0
+    for k := from; k < len(tokens); k++ {
+      if tokens[k].text == "(" {
+        depth++
+      } else if tokens[k].text == ")" {
+        if depth == 0 {
+          return k
+        }
+        depth--
+      } else if depth == 0 && breaks[tokens[k].text] {
+        return k
+      }
+    }
+    return len(tokens)
+  }
+script: |
+  matches := []
+  tokens := vale.tagged(scope)
+  start := 0
+  open := -1
+  outer := []
+  for i, t in tokens {
+    if t.text == "(" {
+      outer = append(outer, [start, open])
+      start = i + 1
+      open = -1
+      continue
+    }
+    if t.text == ")" && len(outer) > 0 {
+      start = outer[len(outer) - 1][0]
+      open = outer[len(outer) - 1][1]
+      outer = outer[:len(outer) - 1]
+      continue
+    }
+    if restarts[t.text] {
+      start = i + 1
+      open = -1
+      continue
+    }
+    if t.text != "," {
+      continue
+    }
+    if i + 2 < len(tokens) && subordinators[tokens[i + 1].text] && tokens[i + 2].text != "to" && !(times[tokens[i + 1].text] && i > 0 && names_time(tokens[i - 1])) && !wrapped(scope, t, tokens[i + 1]) {
+      end := clause_end(tokens, i + 2)
+      closed_by_comma := end + 1 < len(tokens) && tokens[end].text == ","
+      if closed_by_comma && subordinators[tokens[end + 1].text] {
+        closed_by_comma = !has_verb(tokens, end + 2, clause_end(tokens, end + 2))
+      }
+      closes_aside := open >= 0 && !has_verb(tokens, open + 1, i)
+      continues_series := open >= 0 && subordinators[tokens[open + 1].text]
+      if !closed_by_comma && !closes_aside && !continues_series && has_verb(tokens, start, i) && has_verb(tokens, i + 2, end) {
+        word := tokens[i + 1]
+        matches = append(matches, {begin: t.begin, end: word.end, args: [word.text]})
+      }
+    }
+    open = i
+  }
+tests:
+  - name: flags a comma before a trailing because clause
+    format: json
+    view: Solstice
+    input: |
+      {"retryError": "Try again in a minute, because the server is busy."}
+    want: |
+      1:38:Solstice.TrailingClause:Remove the comma before 'because': a clause that ends a sentence takes none.
+  - name: flags a comma before a trailing when clause in Markdown
+    format: md
+    input: |
+      It syncs the style again, when you change the package.
+    contains: "'when'"
+  - name: flags a comma before a trailing clause that ends at a semicolon in Markdown
+    format: md
+    input: |
+      Run each check, before you ship it; then, run the rest.
+    contains: "'before'"
+  - name: flags a comma before a trailing clause after a parenthesis in Markdown
+    format: md
+    input: |
+      Keys work (in tests), because they renew.
+    contains: "'because'"
+  - name: flags a comma before a trailing series of clauses in Markdown
+    format: md
+    input: |
+      It resets the index, when you clear it, when you select an item or when you type.
+    want: |
+      1:20:Solstice.TrailingClause:Remove the comma before 'when': a clause that ends a sentence takes none.
+  - name: takes an opening clause, a contrast, an aside, a series item, and a trailing phrase in Markdown
+    format: md
+    input: |
+      When the package changes, the command syncs it. The rule is an error, although it warned before. It's slower, while the old one was faster. Set the delay in seconds (or milliseconds, if specified) before it restarts. When it's on, if the code starts with a mark (as in a script), the first line is a comment. Pass a key to use as the cache (for example, if a map is the cache). Set the level of nesting, when to switch styles. It runs in one place: on a schedule, if one is set. Two jobs run nightly; the third only on weekends, if the queue is empty. Run it, if you can, before each release. Run it when you commit, before you merge, and after you release. Each job sets a timeout of three times its run, 5 minutes today, because a hung job runs for hours. The command syncs once, after installing. Lint the docs before you ship.
+    want: ''
+  - name: takes a clause after a time noun in JSON
+    format: json
+    view: Solstice
+    input: |
+      {"trialEndDialogBody": "Your trial ends on Friday, when billing starts. It renews on June 3, when the year starts. It ran on weekends, since the jobs moved."}
+    want: ''
+  - name: takes a comma at the end of a line in Markdown
+    format: md
+    input: |
+      It works,
+      if you try. Run it, if you
+      can, before each release. When it's on, if the code starts with a
+      mark (as in a script), the first line is a comment.
+    want: ''
+  - name: flags a comma before a trailing clause that wraps in Markdown
+    format: md
+    input: |
+      It syncs the
+      style again, when you
+      change the package.
+    contains: "'when'"

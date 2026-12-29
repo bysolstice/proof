@@ -24,6 +24,7 @@ scope:
   - examplePlaceholder
   - ariaLabel
   - emailSubject
+  - connector
 nonword: true
 raw:
   - '[.?!:;,…]$'
@@ -32,9 +33,9 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"revokedToast": "Raycast revoked."}
+      {"revokedToast": "Key revoked."}
     want: |
-      1:34:Solstice.NoEnding:End this with no punctuation: remove '.'.
+      1:30:Solstice.NoEnding:End this with no punctuation: remove '.'.
   - name: leaves an unpunctuated label alone
     format: json
     view: Solstice

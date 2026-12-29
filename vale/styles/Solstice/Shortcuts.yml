@@ -5,7 +5,7 @@ link: https://github.com/bysolstice/proof/blob/main/COPY.md#values
 level: error
 nonword: true
 raw:
-  - '[⌘⌥⇧⌃]|\b(?:Ctrl|Control|Cmd|Command|Alt|Option|Shift|Meta)\s*\+\s*\w+'
+  - '(?<![⌘⌥⇧⌃])[⌘⌥⇧⌃]+(?![⌘⌥⇧⌃]|\s*[Cc]lick\b)|\b(?:Ctrl|Control|Cmd|Command|Alt|Option|Shift|Meta)\s*\+\s*(?![Cc]lick\b)\w+'
 tests:
   - name: flags a spelled-out shortcut
     format: json
@@ -19,6 +19,18 @@ tests:
     input: |
       {"searchHint": "Press ⌘K to search."}
     contains: Solstice.Shortcuts
+  - name: flags a key symbol pair before a key
+    format: json
+    view: Solstice
+    input: |
+      {"searchHint": "Press ⇧⌘K to search."}
+    contains: Solstice.Shortcuts
+  - name: takes a modifier and a click
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"addToSortShortcutMetadata": "⇧ Click", "selectShortcutMetadata": "⇧⌘Click", "rangeHint": "Shift+Click a row to select a range."}}
+    want: ''
   - name: takes a key name used as a word
     format: json
     view: Solstice

@@ -43,6 +43,10 @@ Every leaf key ends in its element type, such as `createButton`, `rememberDevice
 
 The package ships a command that expands each plural and select branch into its own string with `@formatjs/icu-messageformat-parser`, fills sample values, runs Vale, and reports each alert at its original key. This follows the Vale maintainer's advice for data formats in vale-cli/vale issues #383 and #922.
 
+_Amended December 29, 2026, in S-4:_ The command reads each catalog through the reader for its format, which `--format` chooses, so the rules work on key and message pairs and no format is built into them. The default, `strings`, reads plain strings, nested or flat, as i18next and the FormatJS compiler write them, and a flat key's element type is its last dotted segment: `dataTable.rowDetails.previousRowTooltip` is a tooltip. `formatjs` reads FormatJS source catalogs as `formatjs extract` writes them, lints each `defaultMessage` under the element type of its ID, and lints each string `description` as prose, with the rules `COPY.md` sets for docs. Each format ships a JSON Schema of its own, `catalog.schema.json` and `formatjs-catalog.schema.json`, and `--require-types` enforces it.
+
+_Amended December 29, 2026, in S-4:_ A Pattern message is a date-fns format string, not ICU, so the command doesn't parse or expand it and skips the checks that read the ICU message. It lints only the text inside its single quotes, the part a person reads: `'Week of' PP` is linted as "Week of."
+
 ### Consequences
 
 - Good, because a key renamed in code shows its type wherever it's used.

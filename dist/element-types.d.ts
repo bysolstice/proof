@@ -1,5 +1,5 @@
-export type Case = 'title' | 'sentence' | 'asTyped';
-export type Ending = 'none' | 'noneOrQuestion' | 'noneOrEllipsis' | 'ellipsis' | 'period' | 'periodOrQuestion';
+export type Case = 'title' | 'sentence' | 'lower' | 'asTyped';
+export type Ending = 'any' | 'none' | 'noneOrQuestion' | 'noneOrEllipsis' | 'ellipsis' | 'period' | 'periodOrQuestion';
 export declare class ElementType {
     readonly name: string;
     readonly case: Case;
@@ -8,5 +8,6 @@ export declare class ElementType {
     get scope(): string;
 }
 export declare const keyPattern: (types: readonly ElementType[]) => string;
+export declare const patternType: ElementType;
 export declare const elementTypes: readonly ElementType[];
 export declare const longerTypes: (type: ElementType) => ElementType[];

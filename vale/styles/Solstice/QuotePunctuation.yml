@@ -15,7 +15,7 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"searchEmptyBody": "No key matches “Raycast”."}
+      {"searchEmptyBody": "No key matches “Deploy”."}
     contains: Solstice.QuotePunctuation
   - name: flags a comma outside the closing quote in Markdown
     format: md

@@ -1,0 +1,30 @@
+# Source: Solstice decision (COPY.md), after Microsoft Writing Style Guide, "illegal"
+# (https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/i/illegal) and
+# "invalid, not valid" (https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/i/invalid-not-valid).
+extends: existence
+message: "Remove '%s': it blames the person. Say what isn't valid and how to fix it."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
+level: error
+ignorecase: true
+scope: text & json
+tokens:
+  - invalid
+  - illegal
+tests:
+  - name: flags a word that blames the person in an interface string
+    format: json
+    view: Solstice
+    input: |
+      {"emailError": "Invalid email address."}
+    contains: "'Invalid'"
+  - name: takes not valid in an interface string
+    format: json
+    view: Solstice
+    input: |
+      {"badInputError": "This date isn’t valid. Use a format like Dec 9."}
+    want: ''
+  - name: leaves docs alone, where the words are technical
+    format: md
+    input: |
+      The command exits 2 on invalid JSON or an illegal character.
+    want: ''

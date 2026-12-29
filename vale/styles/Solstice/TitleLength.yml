@@ -19,11 +19,11 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"revokeDialogTitle": "Revoke Raycast from Northwind Studio Today?"}
+      {"revokeDialogTitle": "Remove This Key from Each Shared Project?"}
     contains: 'Keep it to 40 or fewer.'
   - name: takes a string at the limit
     format: json
     view: Solstice
     input: |
-      {"revokeDialogTitle": "Revoke Raycast from Northwind Studio 12?"}
+      {"revokeDialogTitle": "Remove This Key from Each Shared Folder?"}
     want: ''

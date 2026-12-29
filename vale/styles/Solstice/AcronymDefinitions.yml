@@ -1,0 +1,31 @@
+# Copied from errata-ai/Google, Google/Acronyms.yml at 06890a3
+# (https://github.com/errata-ai/Google/blob/06890a39cc06abf03cfd05546e8a5ce7faa00bdb/Google/Acronyms.yml).
+# Copyright (c) 2018 - 2019 Joseph Kato. MIT License; see THIRD-PARTY-NOTICES.md.
+# Source: Google developer documentation style guide, "Abbreviations"
+# (https://developers.google.com/style/abbreviations).
+extends: conditional
+message: "Spell out '%s' the first time it appears, as in 'Single Sign-On (SSO)', or add it to the app's vocabulary."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#acronyms
+level: error
+scope: text & ~json
+first: '\b(?:\d*[A-Z]){3}[A-Z\d]*(?=s?\b)'
+second: '(?:\b[A-Z][\w’''-]*[ -]+)+\(((?:\d*[A-Z]){3}[A-Z\d]*)s?\)'
+tests:
+  - name: flags an acronym the file never spells out in Markdown
+    format: md
+    input: |
+      Export the catalog as XLSX.
+    contains: "'XLSX'"
+  - name: takes an acronym the file spells out and two capitals in Markdown
+    format: md
+    input: |
+      Turn on Single Sign-On (SSO) for the workspace. Then SSO covers every app in the US and the UK, with each ID.
+
+      Export the Comma-Separated Values (CSVs) as Portable Document Format (PDF) files. Each CSV has 2FA codes.
+    want: ''
+  - name: leaves catalogs to the allowlist
+    format: json
+    view: Solstice
+    input: |
+      {"exportDescription": "Export the catalog as XLSX."}
+    want: ''

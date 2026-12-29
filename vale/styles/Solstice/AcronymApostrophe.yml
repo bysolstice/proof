@@ -22,5 +22,5 @@ tests:
   - name: takes a bare plural, a rewritten possessive, and a word's own apostrophe in Markdown
     format: md
     input: |
-      The API rate limit covers all APIs and URLs, and Ada’s keys.
+      The API rate limit covers all APIs and URLs, and the owner’s keys.
     want: ''

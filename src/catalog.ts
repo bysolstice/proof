@@ -16,33 +16,41 @@ export type CatalogEntry = KeyLocation & {
     value: string;
 };
 
-type CatalogError = Position & {
+export type CatalogError = Position & {
     message: string;
 };
 
 const options = { allowTrailingComma: false, disallowComments: true } as const;
 
+const positionOf = (line: number, character: number): Position => ({ line: line + 1, column: character + 1 });
+
 export class Catalog {
     readonly errors: readonly CatalogError[];
+    readonly structureErrors: readonly CatalogError[];
     readonly entries: readonly CatalogEntry[];
     readonly value: unknown;
     readonly #keys: ReadonlyMap<string, KeyLocation>;
 
     constructor(text: string) {
         const errors: CatalogError[] = [];
+        const structureErrors: CatalogError[] = [];
         const entries: CatalogEntry[] = [];
         const keys = new Map<string, KeyLocation>();
         let arrays = 0;
 
+        const failStructure = (error: CatalogError): void => {
+            errors.push(error);
+            structureErrors.push(error);
+        };
+
         const reject = (path: JSONPath, line: number, character: number): void => {
-            errors.push({
-                message:
-                    path.length === 0
-                        ? 'A catalog is a JSON object of keys.'
-                        : 'A catalog holds only strings and groups of keys.',
-                line: line + 1,
-                column: character + 1,
-            });
+            const at = positionOf(line, character);
+
+            if (path.length === 0) {
+                failStructure({ message: 'A catalog is a JSON object of keys.', ...at });
+            } else {
+                errors.push({ message: 'A catalog holds only strings and groups of keys.', ...at });
+            }
         };
 
         visit(
@@ -57,14 +65,13 @@ export class Catalog {
                     const pointer = pointerOf(path);
 
                     if (keys.has(pointer)) {
-                        errors.push({
+                        failStructure({
                             message: `The key '${property}' appears twice in this group.`,
-                            line: line + 1,
-                            column: character + 1,
+                            ...positionOf(line, character),
                         });
                     }
 
-                    keys.set(pointer, { keys: path, line: line + 1, column: character + 1 });
+                    keys.set(pointer, { keys: path, ...positionOf(line, character) });
                 },
                 onArrayBegin: (_offset, _length, line, character, pathSupplier) => {
                     if (arrays === 0) {
@@ -91,10 +98,9 @@ export class Catalog {
                     }
                 },
                 onError: (error, _offset, _length, line, character) => {
-                    errors.push({
+                    failStructure({
                         message: `This isn't valid JSON: ${printParseErrorCode(error)}.`,
-                        line: line + 1,
-                        column: character + 1,
+                        ...positionOf(line, character),
                     });
                 },
             },
@@ -102,8 +108,9 @@ export class Catalog {
         );
 
         this.errors = errors;
+        this.structureErrors = structureErrors;
         this.entries = entries;
-        this.value = errors.length === 0 ? parse(text, [], options) : undefined;
+        this.value = structureErrors.length === 0 ? parse(text, [], options) : undefined;
         this.#keys = keys;
     }
 
@@ -122,5 +129,5 @@ export class Catalog {
     }
 }
 
-const pointerOf = (path: string[]): string =>
+export const pointerOf = (path: string[]): string =>
     path.map((key) => `/${key.replaceAll('~', '~0').replaceAll('/', '~1')}`).join('');

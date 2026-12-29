@@ -1,0 +1,41 @@
+# Source: ADR 0003.
+extends: script
+message: "Write this in lowercase: '%s'."
+link: https://github.com/bysolstice/proof/blob/main/COPY.md#lowercase
+level: error
+scope:
+  - connector
+setup: |
+  vale := import("vale")
+script: |
+  matches := []
+  c := vale.cased(scope, "$lower", {exceptions: vocab, threshold: 1.0})
+  if !c.ok {
+    matches = append(matches, {begin: 0, end: len(scope), args: [c.want], fix: c.want})
+  }
+tests:
+  - name: flags a connector in Title Case
+    format: json
+    view: Solstice
+    input: |
+      {"operatorConnector": "Is Any Of"}
+    want: |
+      1:24:Solstice.LowerCase:Write this in lowercase: 'is any of'.
+  - name: flags a capital on the first word
+    format: json
+    view: Solstice
+    input: |
+      {"orConnector": "Or"}
+    contains: "'or'"
+  - name: takes lowercase words and numerals
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"orConnector": "or", "operatorConnector": "is any of", "stepConnector": "through 2"}}
+    want: ''
+  - name: leaves other types alone
+    format: json
+    view: Solstice
+    input: |
+      {"createButton": "Create API Key…"}
+    want: ''

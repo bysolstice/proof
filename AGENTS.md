@@ -9,7 +9,7 @@
 - `pnpm run check` is the gate. Work is done when it passes.
 - `pnpm run check:fix` fixes lint and formatting. Format through it, never the formatter directly.
 - JavaScript is pnpm only: `pnpm`, `pnpm exec`, `pnpm run`, never npm or npx.
-- `pnpm run generate` writes `catalog.schema.json`, `vale/styles/config/views/Solstice.yml`, and the `scope:` lists of the case and ending rules from `src/element-types.ts`. After changing an element type, run it and commit the result, which CI checks is current. Never edit what it writes by hand.
+- `pnpm run generate` writes `catalog.schema.json`, `formatjs-catalog.schema.json`, `vale/styles/config/views/Solstice.yml`, and the `scope:` lists of the case and ending rules from `src/element-types.ts`, then formats them through `check:fix`. After changing an element type, run it and commit the result, which CI checks is current. Never edit what it writes by hand.
 
 ### Scripts
 

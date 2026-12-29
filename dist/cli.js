@@ -1,17 +1,22 @@
 #!/usr/bin/env node
+import { formatNames, isFormat } from './formats.js';
 import { lintCatalog } from './lint.js';
 import { sync } from '@vale-cli/vale';
 import { parseArgs } from 'node:util';
-const usage = `Usage: proof [--require-types] <catalog.json>...
+const usage = `Usage: proof [--require-types] <catalog.json>... [--format <format>]
 
 Lints JSON catalogs of ICU messages against the Solstice style. It syncs the
 packages the .vale.ini it finds from the working directory lists, expands
 each message into its branches, lints them with Vale, and reports each alert
 at its key.
 
-  --require-types  Reject every key without an element-type suffix.
-  --help           Show this message.`;
-const format = (alert) => {
+  --format <format>  Read the catalogs as this format:
+                       strings   plain strings, nested or flat (the default)
+                       formatjs  FormatJS source catalogs, whose descriptions
+                                 are linted as prose
+  --require-types    Reject every key without an element-type suffix.
+  --help             Show this message.`;
+const formatAlert = (alert) => {
     const key = alert.branches.length > 0 ? `${alert.key} [${alert.branches.join(', ')}]` : alert.key;
     return `${alert.path}:${alert.line}:${alert.column}: ${alert.severity} ${alert.check}: ${key ? `${key}: ` : ''}${alert.message}`;
 };
@@ -19,6 +24,7 @@ const main = async () => {
     const { values, positionals } = parseArgs({
         allowPositionals: true,
         options: {
+            format: { type: 'string', default: 'strings' },
             'require-types': { type: 'boolean', default: false },
             help: { type: 'boolean', default: false },
         },
@@ -31,12 +37,17 @@ const main = async () => {
         console.error(usage);
         return 2;
     }
+    const catalogFormat = values.format;
+    if (!isFormat(catalogFormat)) {
+        console.error(`There's no catalog format '${catalogFormat}'. Use ${formatNames}.`);
+        return 2;
+    }
     await sync({ ifNeeded: true });
-    const results = await Promise.allSettled(positionals.map((path) => lintCatalog(path, { requireTypes: values['require-types'] })));
+    const results = await Promise.allSettled(positionals.map((path) => lintCatalog(path, { requireTypes: values['require-types'], format: catalogFormat })));
     const alerts = results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
     const failures = results.flatMap((result) => (result.status === 'rejected' ? [result.reason] : []));
     for (const alert of alerts) {
-        console.log(format(alert));
+        console.log(formatAlert(alert));
     }
     for (const failure of failures) {
         console.error(failure instanceof Error ? failure.message : failure);

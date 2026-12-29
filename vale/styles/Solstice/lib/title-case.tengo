@@ -1,7 +1,7 @@
 text := import("text")
 
 lowercase := {}
-for w in text.fields("a an the and but or nor for yet so as amid at atop by from in into of off on onto out over per than till to up upon via with") {
+for w in text.fields("a an the and but or nor for yet so as amid at atop by from in into of off on onto out over per than till to up upon via vs with") {
   lowercase[w] = true
 }
 
@@ -38,10 +38,10 @@ for line in [
 
 hyphenated := {"built-in": "Built-in", "plug-in": "Plug-in"}
 
-word_pattern := `\{[^{}]*\}|[\p{L}\p{N}][\p{L}\p{N}’'-]*`
+word_pattern := `\{[^{}]*\}|\*+|[\p{L}\p{N}][\p{L}\p{N}’'-]*`
 
 keeps_case := func(w, accepted) {
-  if text.has_prefix(w, "{") || text.re_match(`\p{L}\p{Lu}`, w) {
+  if text.has_prefix(w, "{") || text.has_prefix(w, "*") || text.re_match(`\p{L}\p{Lu}`, w) {
     return true
   }
   for term in accepted {
@@ -74,8 +74,10 @@ title_word := func(words, i, after_colon) {
   }
   if text.contains(w, "-") {
     parts := []
-    for part in text.split(w, "-") {
-      parts = append(parts, part == "" ? part : capitalized(part))
+    pieces := text.split(w, "-")
+    for k, part in pieces {
+      small := k > 0 && k < len(pieces) - 1 && lowercase[text.to_lower(part)]
+      parts = append(parts, part == "" ? part : small ? lowered(part) : capitalized(part))
     }
     return text.join(parts, "-")
   }

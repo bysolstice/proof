@@ -1,3 +1,4 @@
+import type { Format } from './formats.ts';
 import type { Alert as ValeAlert } from '@vale-cli/vale';
 type Severity = ValeAlert['Severity'];
 export type Alert = {
@@ -12,6 +13,7 @@ export type Alert = {
 };
 type LintOptions = {
     requireTypes: boolean;
+    format: Format;
 };
 export declare const lintCatalog: (path: string, options: LintOptions) => Promise<Alert[]>;
 export {};

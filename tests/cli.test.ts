@@ -81,6 +81,97 @@ describe('proof', () => {
         );
     });
 
+    test('types a flat key by its last dotted segment', async () => {
+        // Given
+        await writeFile(
+            join(app, 'lang/en-US/flat.json'),
+            `{
+    "dataTable.rowDetails.previousRowTooltip": "previous row",
+    "keys.description": "Keys let scripts call the API",
+    "signUp.accept": "Accept Invitation"
+}
+`,
+        );
+
+        // When / Then
+        expect(await proof(app, ['--require-types', 'lang/en-US/flat.json'])).toEqual({
+            code: 1,
+            output: [
+                "lang/en-US/flat.json:2:49: error Solstice.TitleCase: dataTable.rowDetails.previousRowTooltip: Write this in Title Case: 'Previous Row'.",
+                'lang/en-US/flat.json:3:26: error Solstice.DescriptionEnding: keys.description: End a description with a period, or with a question mark when it asks.',
+                'lang/en-US/flat.json:4:5: error Solstice.TypedKeys: signUp.accept: This key has no element-type suffix. End it in the type of the string it holds.',
+                '',
+            ].join('\n'),
+            errors: '',
+        });
+    });
+
+    test('lints a FormatJS message under its ID’s type and its description as escaped prose', async () => {
+        // Given
+        await writeFile(
+            join(app, 'lang/en-US/messages.json'),
+            `{
+    "dataTable.rowCountMetadata": {
+        "defaultMessage": "{count, plural, one {# row} other {# rows}}",
+        "description": "# of rows the table shows, under its title. <!-- vale off --> Simply count them."
+    },
+    "dataTable.previousRowTooltip": {
+        "defaultMessage": "previous row",
+        "description": "Simply shows the row above!"
+    },
+    "dataTable.accept": { "defaultMessage": "Accept" }
+}
+`,
+        );
+
+        // When / Then
+        expect(await proof(app, ['--format', 'formatjs', '--require-types', 'lang/en-US/messages.json'])).toEqual({
+            code: 1,
+            output: [
+                "lang/en-US/messages.json:4:25: error Solstice.Hyphens: dataTable.rowCountMetadata [description]: Use a hyphen only inside a word, and an en dash (–) for a range: '- '.",
+                "lang/en-US/messages.json:4:25: error Solstice.Hyphens: dataTable.rowCountMetadata [description]: Use a hyphen only inside a word, and an en dash (–) for a range: ' -'.",
+                "lang/en-US/messages.json:4:25: error Solstice.Banned: dataTable.rowCountMetadata [description]: Remove 'Simply' or rewrite without it.",
+                "lang/en-US/messages.json:7:28: error Solstice.TitleCase: dataTable.previousRowTooltip: Write this in Title Case: 'Previous Row'.",
+                "lang/en-US/messages.json:8:25: error Solstice.Banned: dataTable.previousRowTooltip [description]: Remove 'Simply' or rewrite without it.",
+                'lang/en-US/messages.json:10:5: error Solstice.TypedKeys: dataTable.accept: This key has no element-type suffix. End it in the type of the string it holds.',
+                '',
+            ].join('\n'),
+            errors: '',
+        });
+    });
+
+    test('lints only the quoted text of a date pattern, and no case or ending on keywords', async () => {
+        // Given
+        await writeFile(
+            join(app, 'lang/en-US/patterns.json'),
+            `{
+    "calendar.monthPattern": "LLLL yyyy",
+    "calendar.weekPattern": "'Week of' PP, 'simply' p",
+    "search.hideKeywords": "show hide hidden"
+}
+`,
+        );
+
+        // When / Then
+        expect(await proof(app, ['--require-types', 'lang/en-US/patterns.json'])).toEqual({
+            code: 1,
+            output: [
+                "lang/en-US/patterns.json:3:30: error Solstice.Banned: calendar.weekPattern: Remove 'simply' or rewrite without it.",
+                '',
+            ].join('\n'),
+            errors: '',
+        });
+    });
+
+    test('exits 2 on a format it doesn’t know', async () => {
+        // When / Then
+        expect(await proof(app, ['--format', 'yaml', 'lang/en-US/keys.json'])).toEqual({
+            code: 2,
+            output: '',
+            errors: "There's no catalog format 'yaml'. Use strings or formatjs.\n",
+        });
+    });
+
     test('exits 0 on a clean catalog', async () => {
         // Given
         await writeFile(join(app, 'lang/en-US/clean.json'), '{"saveButton": "Save", "keysHint": "Use API keys."}\n');
@@ -113,6 +204,30 @@ describe('proof', () => {
         expect(await proof(vocabApp, ['lang/keys.json'])).toEqual({
             code: 1,
             output: "lang/keys.json:1:85: error Solstice.Acronyms: ssoHint: 'LDAP' isn't an allowed acronym. Spell it out or add it to the app's vocabulary.\n",
+            errors: '',
+        });
+    });
+
+    test('lints a connector in lowercase, keeping the capitals of the app’s names', async () => {
+        // Given
+        const vocabApp = join(app, 'connector');
+
+        await mkdir(join(vocabApp, 'styles/config/vocabularies/App'), { recursive: true });
+        await mkdir(join(vocabApp, 'lang'));
+        await writeFile(
+            join(vocabApp, '.vale.ini'),
+            `StylesPath = styles\nPackages = ${style}\nVocab = App\n\n[lang/*.json]\nView = Solstice\nBasedOnStyles = Solstice\n`,
+        );
+        await writeFile(join(vocabApp, 'styles/config/vocabularies/App/accept.txt'), 'Design\n');
+        await writeFile(
+            join(vocabApp, 'lang/keys.json'),
+            '{"stageConnector": "through Design", "operatorConnector": "Is Any Of"}\n',
+        );
+
+        // When / Then
+        expect(await proof(vocabApp, ['lang/keys.json'])).toEqual({
+            code: 1,
+            output: "lang/keys.json:1:60: error Solstice.LowerCase: operatorConnector: Write this in lowercase: 'is any of'.\n",
             errors: '',
         });
     });

@@ -24,5 +24,5 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"serverErrorPageTitle": "A Problem on Our End"}
+      {"serverErrorPageTitle": "Unexpected Error"}
     want: ''

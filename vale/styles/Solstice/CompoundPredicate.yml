@@ -9,6 +9,37 @@ setup: |
   vale := import("vale")
   text := import("text")
   finite := {VB: true, VBZ: true, VBD: true, VBP: true}
+  present := {VB: true, VBZ: true, VBP: true, MD: true}
+  tensed := {VBZ: true, VBD: true, VBP: true, MD: true}
+  openings := {"\"": true, "“": true, "(": true}
+  subordinators := {when: true, "if": true, because: true, until: true, unless: true, since: true, while: true, after: true, before: true, once: true, whether: true}
+  in_subordinate := func(tokens, from, at) {
+    for k := at - 1; k > from; k-- {
+      if tokens[k].text == "," {
+        return false
+      }
+      if subordinators[text.to_lower(tokens[k].text)] {
+        return true
+      }
+    }
+    return false
+  }
+  series_follows := func(tokens, from, verb) {
+    for k := from; k + 2 < len(tokens); k++ {
+      if tokens[k].text == "," {
+        return conjunctions[tokens[k + 1].text] && tokens[k + 2].tag == verb
+      }
+    }
+    return false
+  }
+  has_tag := func(tokens, tags, from, to) {
+    for k := from; k < to; k++ {
+      if tags[tokens[k].tag] {
+        return true
+      }
+    }
+    return false
+  }
   nouns := {NN: true, NNS: true, NNP: true, NNPS: true, NFP: true}
   conjunctions := {and: true, or: true, but: true}
   openers := {such: true, including: true, like: true, especially: true, namely: true, or: true, which: true, who: true, whom: true, whose: true, unless: true, although: true, though: true}
@@ -32,26 +63,43 @@ script: |
   tokens := vale.tagged(scope)
   start := 0
   verb := undefined
+  at := -1
+  commas := 0
   open := -1
   items := {}
   for i, t in tokens {
     if t.text == ":" || t.text == ";" {
       start = i + 1
       verb = undefined
+      commas = 0
       open = -1
       items = {}
       continue
     }
     if is_undefined(verb) && finite[t.tag] && (i == 0 || tokens[i - 1].tag != "TO") {
       verb = t.tag
+      at = i
       continue
+    }
+    if t.text == "," && !is_undefined(verb) {
+      commas++
     }
     if t.text != "," || i + 2 >= len(tokens) {
       continue
     }
     joins_second_verb := !is_undefined(verb) && conjunctions[tokens[i + 1].text] && tokens[i + 2].tag == verb
-    if joins_second_verb && !ends_series_item(items, verb) && !stranded(tokens, i - 1) && !closes_aside(tokens, open) {
+    imperative := verb == "VB" && (at == start || tokens[at - 1].text == "," || (at == start + 1 && openings[tokens[start].text]))
+    lone_aside := commas == 2 && open > at && !has_tag(tokens, present, open + 1, i)
+    nested_clause := has_tag(tokens, tensed, at + 1, i) || in_subordinate(tokens, start, at)
+    if joins_second_verb && !imperative && !lone_aside && !nested_clause && !series_follows(tokens, i + 3, verb) && !ends_series_item(items, verb) && !stranded(tokens, i - 1) && !closes_aside(tokens, open) {
       matches = append(matches, {begin: t.begin, end: t.end, fix: ""})
+    }
+    if !joins_second_verb && !is_undefined(verb) && commas == 1 && subordinators[text.to_lower(tokens[start].text)] {
+      verb = undefined
+      commas = 0
+      open = -1
+      items = {}
+      continue
     }
     if !is_undefined(verb) || (!fronting[tokens[start].tag] && tokens[i + 1].tag != "JJ") {
       items[tokens[i + 1].tag] = true
@@ -81,6 +129,17 @@ tests:
     input: |
       Rules we take unchanged come from their package: the config lists its URL, pinned to its digest, under `Packages`, and turns on its rules.
     contains: Solstice.CompoundPredicate
+  - name: flags a comma between two verbs after an opening clause in Markdown
+    format: md
+    input: |
+      If you want it as a command, the package installs it globally, and runs it from your path.
+    want: |
+      1:62:Solstice.CompoundPredicate:Remove the comma: it separates two verbs of one subject.
+  - name: takes two instructions, an aside, a one-word series item, a nested clause, and a series of three in Markdown
+    format: md
+    input: |
+      Pass `open` while a selection exists, and clear the selection. To move it, set `align` to `end`, and set the distance. The provider calls it once, with a signal, and drops a descriptor. `Field` lays out, colors, and connects its parts. The Select is disabled until its list has loaded, and shows a spinner. The bar names this time when a refresh fails, and leaves it out. It runs the command, or opens its level, and closes.
+    want: ''
   - name: takes a comma that closes an aside, follows a preposition, or ends a series item in Markdown
     format: md
     input: |

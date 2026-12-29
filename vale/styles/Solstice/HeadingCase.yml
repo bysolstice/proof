@@ -20,6 +20,18 @@ tests:
       ## The `proof` command
     want: |
       1:4:Solstice.HeadingCase:Write this in Title Case.
+  - name: takes a short word inside a hyphenated compound and vs
+    format: md
+    input: |
+      ## Right-to-Left Text and Pop-Up Menus
+
+      ## Light vs Dark, and Light Versus Dark
+    want: ''
+  - name: takes a heading that ends in a code span after a short word
+    format: md
+    input: |
+      ## Linking with `pnpm`
+    want: ''
   - name: takes a heading in Title Case and leaves link text alone
     format: md
     input: |

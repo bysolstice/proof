@@ -14,11 +14,11 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"revokedToast": "Raycast revoked from Northwind Studio 123"}
+      {"revokedToast": "Key revoked and removed from all projects"}
     contains: 'Keep it to 40 or fewer.'
   - name: takes a string at the limit
     format: json
     view: Solstice
     input: |
-      {"revokedToast": "Raycast revoked from Northwind Studio 12"}
+      {"revokedToast": "Key revoked and removed from 12 projects"}
     want: ''

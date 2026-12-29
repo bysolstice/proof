@@ -19,5 +19,5 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"revokeDialogTitle": "Revoke Raycast?"}
+      {"revokeDialogTitle": "Revoke Key?"}
     want: ''

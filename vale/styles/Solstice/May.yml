@@ -6,7 +6,7 @@ link: https://github.com/bysolstice/proof/blob/main/COPY.md#voice
 level: error
 ignorecase: true
 tokens:
-  - may
+  - '(?!(?-i:May)\s+\d)(?!(?<=[\p{Ll}\d,;:]\s+)(?-i:May))may'
 tests:
   - name: flags may
     format: json
@@ -20,3 +20,16 @@ tests:
     input: |
       {"syncDescription": "Changes can take a minute to appear, maybe longer."}
     want: ''
+  - name: takes the month before a day or a year
+    format: json
+    view: Solstice
+    input: |
+      {"periodExamplePlaceholder": "May 2027, Q4, or May 20, 2027"}
+    want: ''
+  - name: takes the month inside a sentence and flags may at the start of one
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"betaAlertBody": "The beta ends in May.", "askAlertBody": "May we email you?"}}
+    want: |
+      1:67:Solstice.May:Use 'can' for able to, or 'might' for possibly, instead of 'May'.

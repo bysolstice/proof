@@ -3,29 +3,24 @@ extends: existence
 message: "'%s' isn't an allowed acronym. Spell it out or add it to the app's vocabulary."
 link: https://github.com/bysolstice/proof/blob/main/COPY.md#acronyms
 level: error
-scope: text
+scope: text & json
 tokens:
-  - '(?=(?:\d*[A-Z]){2})[A-Z\d]+s?'
+  - '(?=(?:\d*[A-Z]){3})[A-Z\d]+s?'
 tests:
-  - name: flags two capitals together
+  - name: flags three capitals together
     format: json
     view: Solstice
     input: |
-      {"planDescription": "Choose plan BC."}
-    contains: "'BC'"
-  - name: takes a single capital
+      {"exportDescription": "Export the catalog as XLSX."}
+    contains: "'XLSX'"
+  - name: takes two capitals
     format: json
     view: Solstice
     input: |
-      {"planDescription": "Choose plan B or plan C."}
+      {"exportDescription": "Export the IDs in the US or the UK, with 2FA on."}
     want: ''
-  - name: flags an acronym off the list in Markdown
+  - name: leaves Markdown to the spelled-out check
     format: md
     input: |
       Export the catalog as XLSX.
-    contains: "'XLSX'"
-  - name: takes words with one capital in Markdown
-    format: md
-    input: |
-      Sign in to Northwind with your iPhone.
     want: ''

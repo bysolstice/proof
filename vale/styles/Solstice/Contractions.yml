@@ -23,7 +23,7 @@ swap:
   how is: how’s
   is not: isn’t
 
-  'it is(?!\.)': it’s
+  '(?<!\bas )it is(?!\s*(?:[.,;:!?)]|$))': it’s
   'it''s(?=\.)': it is
 
   should not: shouldn’t
@@ -65,3 +65,13 @@ tests:
     input: |
       The command doesn't sync twice. The rule is what it is.
     want: ''
+  - name: takes it is at the end of a clause and after as in Markdown
+    format: md
+    input: |
+      Pick what kind of record it is, then save. Leave the text as it is and save. Say what it is
+    want: ''
+  - name: flags it is before its complement in Markdown
+    format: md
+    input: |
+      Check that it is on.
+    contains: "Use 'it’s' instead of 'it is'."

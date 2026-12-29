@@ -6,7 +6,7 @@ link: https://github.com/bysolstice/proof/blob/main/COPY.md#words
 level: error
 ignorecase: true
 tokens:
-  - click(?:s|ed|ing)?
+  - '(?<!(?:[⌘⌥⇧⌃]|\b(?:Ctrl|Control|Cmd|Command|Alt|Option|Shift|Meta)\b)[ +-]?)click(?:s|ed|ing)?'
   - tap(?:s|ped|ping)?
 tests:
   - name: flags click
@@ -15,6 +15,12 @@ tests:
     input: |
       {"emptyBody": "Click Create API Key to add one."}
     contains: "'Click'"
+  - name: takes a click with a modifier
+    format: json
+    view: Solstice
+    input: |
+      {"a": {"addToSortShortcutMetadata": "⇧ Click", "rangeHint": "Shift-click a row to select a range."}}
+    want: ''
   - name: takes words that only start with click or tap
     format: json
     view: Solstice

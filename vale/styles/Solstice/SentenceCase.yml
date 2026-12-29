@@ -22,10 +22,12 @@ scope:
   - emailSubject
 setup: |
   vale := import("vale")
+  dates := ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+  keys := ["Enter", "Return", "Space", "Spacebar", "Esc", "Tab", "Backspace", "Up arrow", "Down arrow", "Left arrow", "Right arrow", "Shift", "Ctrl", "Control", "Cmd", "Command", "Option", "Alt", "Meta", "Click"]
 script: |
   matches := []
   for s in vale.sentences(scope) {
-    c := vale.cased(s.text, "$sentence", {exceptions: vocab, threshold: 1.0})
+    c := vale.cased(s.text, "$sentence", {exceptions: copy(vocab) + dates + keys, threshold: 1.0})
     if !c.ok {
       matches = append(matches, {begin: s.begin, end: s.end, args: [c.want], fix: c.want})
     }
@@ -44,6 +46,29 @@ tests:
     input: |
       {"revokeDialogBody": "Scripts using this key stop working. You Can’t undo this."}
     contains: "'You can’t undo this.'"
+  - name: keeps the capitals of months and weekdays
+    format: json
+    view: Solstice
+    input: |
+      {
+        "a": {
+          "badInputError": "This date isn’t valid. Use a format like Dec 9 or tomorrow.",
+          "movedToast": "Moved to January 3, a Monday"
+        }
+      }
+    want: ''
+  - name: keeps the capitals of key names
+    format: json
+    view: Solstice
+    input: |
+      {
+        "a": {
+          "pickHint": "Press Space or Enter to pick, Esc to close, or Tab to move on.",
+          "moveHint": "Use the Up arrow key to move up.",
+          "rangeHint": "Press ⇧ Click to select a range, or use Shift-click."
+        }
+      }
+    want: ''
   - name: flags a lowercase first word
     format: json
     view: Solstice

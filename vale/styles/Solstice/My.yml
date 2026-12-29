@@ -17,5 +17,5 @@ tests:
     format: json
     view: Solstice
     input: |
-      {"databaseHint": "Use MySQL 8 or later."}
+      {"keysHint": "Rotate a myriad of keys at once."}
     want: ''
